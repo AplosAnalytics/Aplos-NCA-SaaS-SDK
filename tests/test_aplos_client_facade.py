@@ -36,7 +36,7 @@ def _mock_client(handler) -> AplosClient:
         verify_ssl=False,
     )
     client._transport = AuthenticatedClient(
-        base_url="https://api.test.aplos-nca.com/api",
+        base_url="https://api.test.aplos-nca.com",
         token="test.jwt.token",
         verify_ssl=False,
         httpx_args={"transport": httpx.MockTransport(handler)},
@@ -68,9 +68,7 @@ def test_get_user_unwraps_to_typed_entity():
     user = client.users.get("u-1")
 
     # Correct v3 URL + bearer auth attached
-    assert (
-        captured["url"] == "https://api.test.aplos-nca.com/api/v3/tenants/t-1/users/u-1"
-    )
+    assert captured["url"] == "https://api.test.aplos-nca.com/v3/tenants/t-1/users/u-1"
     assert captured["auth"] == "Bearer test.jwt.token"
     # Envelope unwrapped to the typed entity
     assert user.id == "u-1"
@@ -139,3 +137,67 @@ def test_transport_required_without_auth():
     client = AplosClient(host="api.test.aplos-nca.com")  # no token, no login
     with pytest.raises(RuntimeError):
         _ = client.transport
+
+
+def test_default_base_url_has_no_api_prefix():
+    """Routes already start with /v3; an /api prefix hits API Gateway's 403."""
+    client = AplosClient(
+        host="api.dev.aplos-nca.com", token="t", tenant_id="t-1", user_id="u-1"
+    )
+    assert str(client.transport._base_url) == "https://api.dev.aplos-nca.com"
+
+
+def test_status_missing_from_spec_raises_with_api_code():
+    """A 409 is not in the spec; it must raise, not return None."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = {
+            "success": False,
+            "statusCode": 409,
+            "timestamp": "2026-01-01T00:00:00Z",
+            "error": {"message": "Managed by the deployment", "code": "IAC_MANAGED"},
+        }
+        return httpx.Response(409, json=body)
+
+    client = _mock_client(handler)
+    with pytest.raises(AplosApiError) as exc_info:
+        client.users.delete("u-2")
+    assert exc_info.value.code == "IAC_MANAGED"
+    assert exc_info.value.status_code == 409
+
+
+def test_non_envelope_error_body_raises_with_its_message():
+    """API Gateway's own errors are {"message": ...}, not our envelope."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(403, json={"message": "Missing Authentication Token"})
+
+    client = _mock_client(handler)
+    with pytest.raises(AplosApiError) as exc_info:
+        client.users.get("u-1")
+    assert exc_info.value.status_code == 403
+    assert exc_info.value.message == "Missing Authentication Token"
+    assert exc_info.value.code is None
+
+
+def test_success_code_missing_from_spec_still_returns_data():
+    """Upsert is documented as 201; an update returns 200 and must not be dropped."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = {
+            "success": True,
+            "statusCode": 200,
+            "timestamp": "2026-01-01T00:00:00Z",
+            "data": {"id": "u-1", "email": "me@example.com"},
+        }
+        return httpx.Response(200, json=body)
+
+    from aplos_nca_saas_sdk._generated.models.user_upsert_request import (
+        UserUpsertRequest,
+    )
+
+    client = _mock_client(handler)
+    result = client.users.upsert(
+        UserUpsertRequest.from_dict({"email": "me@example.com"})
+    )
+    assert result == {"id": "u-1", "email": "me@example.com"}

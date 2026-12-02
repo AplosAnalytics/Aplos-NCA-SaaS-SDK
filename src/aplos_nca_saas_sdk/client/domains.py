@@ -38,7 +38,34 @@ from aplos_nca_saas_sdk._generated.api.workflow import (
     workflow_get_root_get,
     workflow_get_status_get,
 )
-from aplos_nca_saas_sdk._generated.models.tenant_upsert_request import TenantUpsertRequest
+from aplos_nca_saas_sdk._generated.api.sso_identity_providers import (
+    check_sso_identity_provider_post,
+    delete_sso_identity_provider_delete,
+    get_sso_identity_provider_get,
+    get_sso_status_get,
+    list_sso_identity_providers_get,
+    register_sso_identity_provider_post,
+    rotate_sso_identity_provider_secret_post,
+    update_sso_identity_provider_patch,
+)
+from aplos_nca_saas_sdk._generated.models.check_sso_identity_provider_post_body import (
+    CheckSsoIdentityProviderPostBody,
+)
+from aplos_nca_saas_sdk._generated.models.sso_identity_provider_register_request import (
+    SsoIdentityProviderRegisterRequest,
+)
+from aplos_nca_saas_sdk._generated.models.sso_identity_provider_secret_rotate_request import (
+    SsoIdentityProviderSecretRotateRequest,
+)
+from aplos_nca_saas_sdk._generated.models.sso_identity_provider_update_request import (
+    SsoIdentityProviderUpdateRequest,
+)
+from aplos_nca_saas_sdk._generated.models.sso_identity_provider_update_request_status import (
+    SsoIdentityProviderUpdateRequestStatus,
+)
+from aplos_nca_saas_sdk._generated.models.tenant_upsert_request import (
+    TenantUpsertRequest,
+)
 from aplos_nca_saas_sdk._generated.models.user_upsert_request import UserUpsertRequest
 from aplos_nca_saas_sdk.client._base import _DomainClient
 
@@ -61,7 +88,9 @@ class UsersClient(_DomainClient):
             tenant_id=tenant_id or self._tenant_id,
         )
 
-    def upsert(self, body: UserUpsertRequest, *, tenant_id: Optional[str] = None) -> Any:
+    def upsert(
+        self, body: UserUpsertRequest, *, tenant_id: Optional[str] = None
+    ) -> Any:
         """Create or update a user."""
         return self._call(
             upsert_users_post.sync,
@@ -89,7 +118,9 @@ class TenantsClient(_DomainClient):
         """List tenants (pagination envelope with `tenants`)."""
         return self._call(list_tenant_get.sync)
 
-    def upsert(self, body: TenantUpsertRequest, *, tenant_id: Optional[str] = None) -> Any:
+    def upsert(
+        self, body: TenantUpsertRequest, *, tenant_id: Optional[str] = None
+    ) -> Any:
         """Create or update a tenant."""
         return self._call(
             upsert_tenant_post.sync,
@@ -179,4 +210,119 @@ class WorkflowClient(_DomainClient):
             workflow_get_history_get.sync,
             tenant_id=tenant_id or self._tenant_id,
             user_id=user_id or self._user_id,
+        )
+
+
+class SsoIdentityProvidersClient(_DomainClient):
+    """Single sign-on identity providers under /v3/tenants/{tenant-id}/sso.
+
+    Requires a tenant administrator (the ``manage_sso`` capability). New
+    providers start disabled: register, ``check``, then ``enable``.
+
+    The client secret is only ever sent in a request body. The API never
+    returns it, and this client never logs it; avoid logging the request
+    models yourself, since their ``repr`` includes the secret.
+    """
+
+    def list(self, *, tenant_id: Optional[str] = None) -> Any:
+        """List the tenant's providers (envelope with ``identity_providers``)."""
+        return self._call(
+            list_sso_identity_providers_get.sync, tenant_id=tenant_id or self._tenant_id
+        )
+
+    def get(self, provider_name: str, *, tenant_id: Optional[str] = None) -> Any:
+        """Get one provider by name (e.g. ``AzureAD-contoso``)."""
+        return self._call(
+            get_sso_identity_provider_get.sync,
+            tenant_id=tenant_id or self._tenant_id,
+            provider_name=provider_name,
+        )
+
+    def register(
+        self,
+        body: SsoIdentityProviderRegisterRequest,
+        *,
+        tenant_id: Optional[str] = None,
+    ) -> Any:
+        """Register an Azure AD provider. It is created disabled."""
+        return self._call(
+            register_sso_identity_provider_post.sync,
+            tenant_id=tenant_id or self._tenant_id,
+            body=body,
+        )
+
+    def update(
+        self,
+        provider_name: str,
+        body: SsoIdentityProviderUpdateRequest,
+        *,
+        tenant_id: Optional[str] = None,
+    ) -> Any:
+        """Change display name, client id, visibility, provisioning or status."""
+        return self._call(
+            update_sso_identity_provider_patch.sync,
+            tenant_id=tenant_id or self._tenant_id,
+            provider_name=provider_name,
+            body=body,
+        )
+
+    def enable(self, provider_name: str, *, tenant_id: Optional[str] = None) -> Any:
+        """Enable a provider so it is offered at sign-in."""
+        return self.update(
+            provider_name,
+            SsoIdentityProviderUpdateRequest(
+                status=SsoIdentityProviderUpdateRequestStatus.ENABLED
+            ),
+            tenant_id=tenant_id,
+        )
+
+    def disable(self, provider_name: str, *, tenant_id: Optional[str] = None) -> Any:
+        """Disable a provider; its users can no longer sign in with it."""
+        return self.update(
+            provider_name,
+            SsoIdentityProviderUpdateRequest(
+                status=SsoIdentityProviderUpdateRequestStatus.DISABLED
+            ),
+            tenant_id=tenant_id,
+        )
+
+    def rotate_secret(
+        self,
+        provider_name: str,
+        body: SsoIdentityProviderSecretRotateRequest,
+        *,
+        tenant_id: Optional[str] = None,
+    ) -> Any:
+        """Replace the client secret and its expiry."""
+        return self._call(
+            rotate_sso_identity_provider_secret_post.sync,
+            tenant_id=tenant_id or self._tenant_id,
+            provider_name=provider_name,
+            body=body,
+        )
+
+    def check(self, provider_name: str, *, tenant_id: Optional[str] = None) -> Any:
+        """Check the directory id, client id and secret with Azure AD.
+
+        No user is created. Returns the check result with per-step outcomes.
+        """
+        return self._call(
+            check_sso_identity_provider_post.sync,
+            tenant_id=tenant_id or self._tenant_id,
+            provider_name=provider_name,
+            body=CheckSsoIdentityProviderPostBody(),
+        )
+
+    def delete(self, provider_name: str, *, tenant_id: Optional[str] = None) -> Any:
+        """Delete a disabled provider (an enabled one is refused)."""
+        return self._call(
+            delete_sso_identity_provider_delete.sync,
+            tenant_id=tenant_id or self._tenant_id,
+            provider_name=provider_name,
+        )
+
+    def status(self, *, tenant_id: Optional[str] = None) -> Any:
+        """Secret expiry and health for each provider (envelope with ``identity_providers``)."""
+        return self._call(
+            get_sso_status_get.sync, tenant_id=tenant_id or self._tenant_id
         )

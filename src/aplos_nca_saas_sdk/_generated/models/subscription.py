@@ -31,6 +31,11 @@ class Subscription:
             plan_code (None | str | Unset):  Example: pro.
             plan_name (None | str | Unset):
             seat_count (int | Unset):  Example: 1.
+            unlimited_seats (bool | Unset): True when the seat ceiling has no cap.
+            unlimited_executions (bool | Unset): True when the executions ceiling has no cap.
+            unlimited_concurrent_executions (bool | Unset): True when the concurrent-executions ceiling has no cap.
+            unlimited_storage_bytes (bool | Unset): True when the storage-bytes ceiling has no cap.
+            unlimited_profiles (bool | Unset): True when the profiles ceiling has no cap.
             active_addons (list[str] | Unset):
             price_cents (int | Unset):  Example: 2999.
             currency (str | Unset):  Example: USD.
@@ -46,7 +51,9 @@ class Subscription:
             payment_method (None | str | Unset):
             external_subscription_id (None | str | Unset):
             notes (None | str | Unset):
-            metadata (SubscriptionMetadata | Unset): Custom key/value store. Aplos platform limits live here.
+            metadata (SubscriptionMetadata | Unset): Custom key/value store. Aplos platform limits live here. Numeric caps
+                give the ceiling value; whether a ceiling is unlimited is expressed by the top-level `unlimited*` booleans (not
+                by a `0` cap).
             created_utc_ts (float | None | Unset):
             updated_utc_ts (float | None | Unset):
     """
@@ -58,6 +65,11 @@ class Subscription:
     plan_code: None | str | Unset = UNSET
     plan_name: None | str | Unset = UNSET
     seat_count: int | Unset = UNSET
+    unlimited_seats: bool | Unset = UNSET
+    unlimited_executions: bool | Unset = UNSET
+    unlimited_concurrent_executions: bool | Unset = UNSET
+    unlimited_storage_bytes: bool | Unset = UNSET
+    unlimited_profiles: bool | Unset = UNSET
     active_addons: list[str] | Unset = UNSET
     price_cents: int | Unset = UNSET
     currency: str | Unset = UNSET
@@ -104,6 +116,16 @@ class Subscription:
             plan_name = self.plan_name
 
         seat_count = self.seat_count
+
+        unlimited_seats = self.unlimited_seats
+
+        unlimited_executions = self.unlimited_executions
+
+        unlimited_concurrent_executions = self.unlimited_concurrent_executions
+
+        unlimited_storage_bytes = self.unlimited_storage_bytes
+
+        unlimited_profiles = self.unlimited_profiles
 
         active_addons: list[str] | Unset = UNSET
         if not isinstance(self.active_addons, Unset):
@@ -208,6 +230,18 @@ class Subscription:
             field_dict["planName"] = plan_name
         if seat_count is not UNSET:
             field_dict["seatCount"] = seat_count
+        if unlimited_seats is not UNSET:
+            field_dict["unlimitedSeats"] = unlimited_seats
+        if unlimited_executions is not UNSET:
+            field_dict["unlimitedExecutions"] = unlimited_executions
+        if unlimited_concurrent_executions is not UNSET:
+            field_dict["unlimitedConcurrentExecutions"] = (
+                unlimited_concurrent_executions
+            )
+        if unlimited_storage_bytes is not UNSET:
+            field_dict["unlimitedStorageBytes"] = unlimited_storage_bytes
+        if unlimited_profiles is not UNSET:
+            field_dict["unlimitedProfiles"] = unlimited_profiles
         if active_addons is not UNSET:
             field_dict["activeAddons"] = active_addons
         if price_cents is not UNSET:
@@ -286,6 +320,16 @@ class Subscription:
         plan_name = _parse_plan_name(d.pop("planName", UNSET))
 
         seat_count = d.pop("seatCount", UNSET)
+
+        unlimited_seats = d.pop("unlimitedSeats", UNSET)
+
+        unlimited_executions = d.pop("unlimitedExecutions", UNSET)
+
+        unlimited_concurrent_executions = d.pop("unlimitedConcurrentExecutions", UNSET)
+
+        unlimited_storage_bytes = d.pop("unlimitedStorageBytes", UNSET)
+
+        unlimited_profiles = d.pop("unlimitedProfiles", UNSET)
 
         active_addons = cast(list[str], d.pop("activeAddons", UNSET))
 
@@ -428,6 +472,11 @@ class Subscription:
             plan_code=plan_code,
             plan_name=plan_name,
             seat_count=seat_count,
+            unlimited_seats=unlimited_seats,
+            unlimited_executions=unlimited_executions,
+            unlimited_concurrent_executions=unlimited_concurrent_executions,
+            unlimited_storage_bytes=unlimited_storage_bytes,
+            unlimited_profiles=unlimited_profiles,
             active_addons=active_addons,
             price_cents=price_cents,
             currency=currency,

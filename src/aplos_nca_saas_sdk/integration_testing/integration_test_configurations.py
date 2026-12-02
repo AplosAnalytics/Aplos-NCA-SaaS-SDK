@@ -20,6 +20,9 @@ from aplos_nca_saas_sdk.integration_testing.configs.nca_execution_config import 
 from aplos_nca_saas_sdk.integration_testing.configs.nca_validation_config import (
     NCAValidationConfigs,
 )
+from aplos_nca_saas_sdk.integration_testing.configs.sso_identity_provider_config import (
+    SsoIdentityProviderConfig,
+)
 
 
 class TestConfiguration:
@@ -34,6 +37,9 @@ class TestConfiguration:
         self.file_uploads: FileUploadConfigs = FileUploadConfigs()
         self.nca_executions: NCAExecutionConfigs = NCAExecutionConfigs()
         self.nca_validations: NCAValidationConfigs = NCAValidationConfigs()
+        self.sso_identity_providers: SsoIdentityProviderConfig = (
+            SsoIdentityProviderConfig()
+        )
         self.api_version: str = "v1"
 
     def load(self, file_path: str):
@@ -54,3 +60,4 @@ class TestConfiguration:
         self.file_uploads.load(config.get("file_upload_test", {}))
         self.nca_executions.load(config.get("analysis_execution_test", {}))
         self.nca_validations.load(config.get("analysis_validation_test", {}))
+        self.sso_identity_providers.load(config.get("sso_identity_provider_test", {}))

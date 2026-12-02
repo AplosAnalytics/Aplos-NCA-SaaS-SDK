@@ -108,5 +108,14 @@
         "expected_results": {
             "status_code": 200
         }
+    },
+    "sso_identity_provider_test": {
+        "purpose": "Tenant admin SSO lifecycle: register, check, enable, rotate, disable, delete. Uses the login_test logins (tenant admins). The client secret comes from the environment variable named in client_secret_env.",
+        "enabled": false,
+        "azure_tenant_id": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+        "client_id": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+        "client_secret_env": "APLOS_SSO_TEST_CLIENT_SECRET",
+        "display_name": "SDK Integration Test",
+        "secret_expires_days": 30
     }
 }

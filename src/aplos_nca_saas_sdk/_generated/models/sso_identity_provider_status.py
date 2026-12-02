@@ -1,0 +1,165 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+from typing_extensions import Self
+
+from ..models.sso_identity_provider_status_managed_by import (
+    SsoIdentityProviderStatusManagedBy,
+)
+from ..models.sso_identity_provider_status_secret_status import (
+    SsoIdentityProviderStatusSecretStatus,
+)
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="SsoIdentityProviderStatus")
+
+
+@_attrs_define
+class SsoIdentityProviderStatus:
+    """Secret expiry status of one SSO identity provider (NE-1991).
+
+    Attributes:
+        provider_name (str):
+        secret_status (SsoIdentityProviderStatusSecretStatus): warning: 60 days or less; critical: 7 days or less;
+            unknown: no expiry recorded.
+        aplos_tenant_id (str | Unset):
+        display_name (str | Unset):
+        status (str | Unset):
+        managed_by (SsoIdentityProviderStatusManagedBy | Unset):
+        days_until_expiry (int | None | Unset):
+        secret_expires_utc_ts (float | None | Unset):
+    """
+
+    provider_name: str
+    secret_status: SsoIdentityProviderStatusSecretStatus
+    aplos_tenant_id: str | Unset = UNSET
+    display_name: str | Unset = UNSET
+    status: str | Unset = UNSET
+    managed_by: SsoIdentityProviderStatusManagedBy | Unset = UNSET
+    days_until_expiry: int | None | Unset = UNSET
+    secret_expires_utc_ts: float | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        provider_name = self.provider_name
+
+        secret_status = self.secret_status.value
+
+        aplos_tenant_id = self.aplos_tenant_id
+
+        display_name = self.display_name
+
+        status = self.status
+
+        managed_by: str | Unset = UNSET
+        if not isinstance(self.managed_by, Unset):
+            managed_by = self.managed_by.value
+
+        days_until_expiry: int | None | Unset
+        if isinstance(self.days_until_expiry, Unset):
+            days_until_expiry = UNSET
+        else:
+            days_until_expiry = self.days_until_expiry
+
+        secret_expires_utc_ts: float | None | Unset
+        if isinstance(self.secret_expires_utc_ts, Unset):
+            secret_expires_utc_ts = UNSET
+        else:
+            secret_expires_utc_ts = self.secret_expires_utc_ts
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "providerName": provider_name,
+                "secretStatus": secret_status,
+            }
+        )
+        if aplos_tenant_id is not UNSET:
+            field_dict["aplosTenantId"] = aplos_tenant_id
+        if display_name is not UNSET:
+            field_dict["displayName"] = display_name
+        if status is not UNSET:
+            field_dict["status"] = status
+        if managed_by is not UNSET:
+            field_dict["managedBy"] = managed_by
+        if days_until_expiry is not UNSET:
+            field_dict["daysUntilExpiry"] = days_until_expiry
+        if secret_expires_utc_ts is not UNSET:
+            field_dict["secretExpiresUtcTs"] = secret_expires_utc_ts
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        provider_name = d.pop("providerName")
+
+        secret_status = SsoIdentityProviderStatusSecretStatus(d.pop("secretStatus"))
+
+        aplos_tenant_id = d.pop("aplosTenantId", UNSET)
+
+        display_name = d.pop("displayName", UNSET)
+
+        status = d.pop("status", UNSET)
+
+        _managed_by = d.pop("managedBy", UNSET)
+        managed_by: SsoIdentityProviderStatusManagedBy | Unset
+        if isinstance(_managed_by, Unset):
+            managed_by = UNSET
+        else:
+            managed_by = SsoIdentityProviderStatusManagedBy(_managed_by)
+
+        def _parse_days_until_expiry(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        days_until_expiry = _parse_days_until_expiry(d.pop("daysUntilExpiry", UNSET))
+
+        def _parse_secret_expires_utc_ts(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        secret_expires_utc_ts = _parse_secret_expires_utc_ts(
+            d.pop("secretExpiresUtcTs", UNSET)
+        )
+
+        sso_identity_provider_status = cls(
+            provider_name=provider_name,
+            secret_status=secret_status,
+            aplos_tenant_id=aplos_tenant_id,
+            display_name=display_name,
+            status=status,
+            managed_by=managed_by,
+            days_until_expiry=days_until_expiry,
+            secret_expires_utc_ts=secret_expires_utc_ts,
+        )
+
+        sso_identity_provider_status.additional_properties = d
+        return sso_identity_provider_status
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

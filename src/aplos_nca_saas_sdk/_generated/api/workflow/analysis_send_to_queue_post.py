@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.analysis_send_to_queue_post_body import AnalysisSendToQueuePostBody
+from ...models.analysis_queue_request import AnalysisQueueRequest
 from ...models.analysis_send_to_queue_post_response_201 import (
     AnalysisSendToQueuePostResponse201,
 )
@@ -18,7 +18,7 @@ def _get_kwargs(
     tenant_id: str,
     user_id: str,
     *,
-    body: AnalysisSendToQueuePostBody,
+    body: AnalysisQueueRequest,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -93,7 +93,7 @@ def sync_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient,
-    body: AnalysisSendToQueuePostBody,
+    body: AnalysisQueueRequest,
 ) -> Response[AnalysisSendToQueuePostResponse201 | ErrorEnvelope]:
     """Analysis Workflow: WorkflowBuilderQueueHandler - Sends analysis to admission queue for throttle
     evaluation and routing.
@@ -101,7 +101,19 @@ def sync_detailed(
     Args:
         tenant_id (str):
         user_id (str):
-        body (AnalysisSendToQueuePostBody):
+        body (AnalysisQueueRequest): Request body to queue a workflow for processing. The body
+            carries an entry point plus exactly one workflow-config block that determines the workflow
+            type: `calculation` (NCA analysis), `data_cleaning`, `custom_calculations`,
+            `custom_plots`, `custom_tables`, or `custom_reports`. The entry point is `fileId` for a
+            fresh file-based run (analysis, data-cleaning) or `parentExecutionId` for a run that
+            chains off a prior execution. The custom_calculations step may additionally take the
+            optional rule-backed sibling sets `pk_fit_results_calculations` and
+            `pk_fit_prediction_calculations` (`pkFitResultsCalculations` /
+            `pkFitPredictionCalculations` on the wire); any combination of the three is valid. See the
+            named examples for a full body per workflow type. Fields are intentionally open
+            (additionalProperties) because the config blocks evolve independently of this envelope;
+            block schemas are code-driven from each owning module's Block_Schema_Export, falling back
+            to a loose object where a module has not yet published one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -129,7 +141,7 @@ def sync(
     user_id: str,
     *,
     client: AuthenticatedClient,
-    body: AnalysisSendToQueuePostBody,
+    body: AnalysisQueueRequest,
 ) -> AnalysisSendToQueuePostResponse201 | ErrorEnvelope | None:
     """Analysis Workflow: WorkflowBuilderQueueHandler - Sends analysis to admission queue for throttle
     evaluation and routing.
@@ -137,7 +149,19 @@ def sync(
     Args:
         tenant_id (str):
         user_id (str):
-        body (AnalysisSendToQueuePostBody):
+        body (AnalysisQueueRequest): Request body to queue a workflow for processing. The body
+            carries an entry point plus exactly one workflow-config block that determines the workflow
+            type: `calculation` (NCA analysis), `data_cleaning`, `custom_calculations`,
+            `custom_plots`, `custom_tables`, or `custom_reports`. The entry point is `fileId` for a
+            fresh file-based run (analysis, data-cleaning) or `parentExecutionId` for a run that
+            chains off a prior execution. The custom_calculations step may additionally take the
+            optional rule-backed sibling sets `pk_fit_results_calculations` and
+            `pk_fit_prediction_calculations` (`pkFitResultsCalculations` /
+            `pkFitPredictionCalculations` on the wire); any combination of the three is valid. See the
+            named examples for a full body per workflow type. Fields are intentionally open
+            (additionalProperties) because the config blocks evolve independently of this envelope;
+            block schemas are code-driven from each owning module's Block_Schema_Export, falling back
+            to a loose object where a module has not yet published one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,7 +184,7 @@ async def asyncio_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient,
-    body: AnalysisSendToQueuePostBody,
+    body: AnalysisQueueRequest,
 ) -> Response[AnalysisSendToQueuePostResponse201 | ErrorEnvelope]:
     """Analysis Workflow: WorkflowBuilderQueueHandler - Sends analysis to admission queue for throttle
     evaluation and routing.
@@ -168,7 +192,19 @@ async def asyncio_detailed(
     Args:
         tenant_id (str):
         user_id (str):
-        body (AnalysisSendToQueuePostBody):
+        body (AnalysisQueueRequest): Request body to queue a workflow for processing. The body
+            carries an entry point plus exactly one workflow-config block that determines the workflow
+            type: `calculation` (NCA analysis), `data_cleaning`, `custom_calculations`,
+            `custom_plots`, `custom_tables`, or `custom_reports`. The entry point is `fileId` for a
+            fresh file-based run (analysis, data-cleaning) or `parentExecutionId` for a run that
+            chains off a prior execution. The custom_calculations step may additionally take the
+            optional rule-backed sibling sets `pk_fit_results_calculations` and
+            `pk_fit_prediction_calculations` (`pkFitResultsCalculations` /
+            `pkFitPredictionCalculations` on the wire); any combination of the three is valid. See the
+            named examples for a full body per workflow type. Fields are intentionally open
+            (additionalProperties) because the config blocks evolve independently of this envelope;
+            block schemas are code-driven from each owning module's Block_Schema_Export, falling back
+            to a loose object where a module has not yet published one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,7 +230,7 @@ async def asyncio(
     user_id: str,
     *,
     client: AuthenticatedClient,
-    body: AnalysisSendToQueuePostBody,
+    body: AnalysisQueueRequest,
 ) -> AnalysisSendToQueuePostResponse201 | ErrorEnvelope | None:
     """Analysis Workflow: WorkflowBuilderQueueHandler - Sends analysis to admission queue for throttle
     evaluation and routing.
@@ -202,7 +238,19 @@ async def asyncio(
     Args:
         tenant_id (str):
         user_id (str):
-        body (AnalysisSendToQueuePostBody):
+        body (AnalysisQueueRequest): Request body to queue a workflow for processing. The body
+            carries an entry point plus exactly one workflow-config block that determines the workflow
+            type: `calculation` (NCA analysis), `data_cleaning`, `custom_calculations`,
+            `custom_plots`, `custom_tables`, or `custom_reports`. The entry point is `fileId` for a
+            fresh file-based run (analysis, data-cleaning) or `parentExecutionId` for a run that
+            chains off a prior execution. The custom_calculations step may additionally take the
+            optional rule-backed sibling sets `pk_fit_results_calculations` and
+            `pk_fit_prediction_calculations` (`pkFitResultsCalculations` /
+            `pkFitPredictionCalculations` on the wire); any combination of the three is valid. See the
+            named examples for a full body per workflow type. Fields are intentionally open
+            (additionalProperties) because the config blocks evolve independently of this envelope;
+            block schemas are code-driven from each owning module's Block_Schema_Export, falling back
+            to a loose object where a module has not yet published one.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

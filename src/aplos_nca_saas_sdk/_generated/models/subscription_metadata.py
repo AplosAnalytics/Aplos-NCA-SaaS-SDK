@@ -14,18 +14,23 @@ T = TypeVar("T", bound="SubscriptionMetadata")
 
 @_attrs_define
 class SubscriptionMetadata:
-    """Custom key/value store. Aplos platform limits live here.
+    """Custom key/value store. Aplos platform limits live here. Numeric caps give the ceiling value; whether a ceiling is
+    unlimited is expressed by the top-level `unlimited*` booleans (not by a `0` cap).
 
-    Attributes:
-        max_executions (int | Unset): 0 = unlimited
-        max_profiles (int | Unset):
-        max_concurrent_executions (int | Unset): 0 = unlimited
-        max_seats (int | Unset): 0 = unlimited
-        max_storage_bytes (int | Unset): 0 = unlimited
-        download_authorized (bool | Unset):
-        restricted_grace_days (int | Unset):
-        expired_grace_days (int | Unset):
-        payment_grace_days (int | Unset):
+        Attributes:
+            max_executions (int | Unset): Executions ceiling. Unlimited is indicated by the top-level `unlimitedExecutions`
+                boolean.
+            max_profiles (int | Unset): Profiles ceiling. `0` means zero-allowed (no profiles permitted), NOT unlimited;
+                unlimited is indicated by the top-level `unlimitedProfiles` boolean.
+            max_concurrent_executions (int | Unset): Concurrent-executions ceiling. Unlimited is indicated by the top-level
+                `unlimitedConcurrentExecutions` boolean.
+            max_seats (int | Unset): Seat ceiling. Unlimited is indicated by the top-level `unlimitedSeats` boolean.
+            max_storage_bytes (int | Unset): Storage-bytes ceiling. Unlimited is indicated by the top-level
+                `unlimitedStorageBytes` boolean.
+            download_authorized (bool | Unset):
+            restricted_grace_days (int | Unset):
+            expired_grace_days (int | Unset):
+            payment_grace_days (int | Unset):
     """
 
     max_executions: int | Unset = UNSET

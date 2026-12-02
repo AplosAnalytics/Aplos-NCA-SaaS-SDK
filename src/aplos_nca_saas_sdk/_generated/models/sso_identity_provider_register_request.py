@@ -1,0 +1,158 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+from typing_extensions import Self
+
+from ..models.sso_identity_provider_register_request_login_visibility import (
+    SsoIdentityProviderRegisterRequestLoginVisibility,
+)
+from ..models.sso_identity_provider_register_request_scope import (
+    SsoIdentityProviderRegisterRequestScope,
+)
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="SsoIdentityProviderRegisterRequest")
+
+
+@_attrs_define
+class SsoIdentityProviderRegisterRequest:
+    """Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Provider name,
+    issuer and scopes are set by the server.
+
+        Attributes:
+            azure_tenant_id (str): Azure directory (tenant) GUID.
+            client_id (str):
+            client_secret (str): Azure client secret value. Never returned.
+            secret_expires_utc_ts (float): Secret expiry in Unix seconds; must be in the future.
+            display_name (str):
+            login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset):
+            auto_provision (bool | Unset):
+            default_roles (list[str] | Unset):
+            scope (SsoIdentityProviderRegisterRequestScope | Unset): platform requires a platform administrator.
+    """
+
+    azure_tenant_id: str
+    client_id: str
+    client_secret: str
+    secret_expires_utc_ts: float
+    display_name: str
+    login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset = UNSET
+    auto_provision: bool | Unset = UNSET
+    default_roles: list[str] | Unset = UNSET
+    scope: SsoIdentityProviderRegisterRequestScope | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        azure_tenant_id = self.azure_tenant_id
+
+        client_id = self.client_id
+
+        client_secret = self.client_secret
+
+        secret_expires_utc_ts = self.secret_expires_utc_ts
+
+        display_name = self.display_name
+
+        login_visibility: str | Unset = UNSET
+        if not isinstance(self.login_visibility, Unset):
+            login_visibility = self.login_visibility.value
+
+        auto_provision = self.auto_provision
+
+        default_roles: list[str] | Unset = UNSET
+        if not isinstance(self.default_roles, Unset):
+            default_roles = self.default_roles
+
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "azureTenantId": azure_tenant_id,
+                "clientId": client_id,
+                "clientSecret": client_secret,
+                "secretExpiresUtcTs": secret_expires_utc_ts,
+                "displayName": display_name,
+            }
+        )
+        if login_visibility is not UNSET:
+            field_dict["loginVisibility"] = login_visibility
+        if auto_provision is not UNSET:
+            field_dict["autoProvision"] = auto_provision
+        if default_roles is not UNSET:
+            field_dict["defaultRoles"] = default_roles
+        if scope is not UNSET:
+            field_dict["scope"] = scope
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        azure_tenant_id = d.pop("azureTenantId")
+
+        client_id = d.pop("clientId")
+
+        client_secret = d.pop("clientSecret")
+
+        secret_expires_utc_ts = d.pop("secretExpiresUtcTs")
+
+        display_name = d.pop("displayName")
+
+        _login_visibility = d.pop("loginVisibility", UNSET)
+        login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset
+        if isinstance(_login_visibility, Unset):
+            login_visibility = UNSET
+        else:
+            login_visibility = SsoIdentityProviderRegisterRequestLoginVisibility(
+                _login_visibility
+            )
+
+        auto_provision = d.pop("autoProvision", UNSET)
+
+        default_roles = cast(list[str], d.pop("defaultRoles", UNSET))
+
+        _scope = d.pop("scope", UNSET)
+        scope: SsoIdentityProviderRegisterRequestScope | Unset
+        if isinstance(_scope, Unset):
+            scope = UNSET
+        else:
+            scope = SsoIdentityProviderRegisterRequestScope(_scope)
+
+        sso_identity_provider_register_request = cls(
+            azure_tenant_id=azure_tenant_id,
+            client_id=client_id,
+            client_secret=client_secret,
+            secret_expires_utc_ts=secret_expires_utc_ts,
+            display_name=display_name,
+            login_visibility=login_visibility,
+            auto_provision=auto_provision,
+            default_roles=default_roles,
+            scope=scope,
+        )
+
+        sso_identity_provider_register_request.additional_properties = d
+        return sso_identity_provider_register_request
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

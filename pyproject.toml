@@ -8,7 +8,7 @@ packages = ["src/aplos_nca_saas_sdk"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-adopts = "-m 'not integration'"
+addopts = "-m 'not integration'"
 markers = [
     "integration: marks tests as integration (deselect with '-m \"not integration\"')"
 ]

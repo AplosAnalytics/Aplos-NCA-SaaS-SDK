@@ -45,7 +45,55 @@ You can perform:
 - File Downloads
 - PK Validations (run validations against our calculations engine)
 - Tenant & User Management (for Team & Enterprise Accounts)
+- Single sign-on (Azure AD) setup and secret rotation (for Team & Enterprise Accounts)
 - and more...
+
+### Single sign-on identity providers
+Tenant administrators can add their own Azure AD (Microsoft Entra ID) directory for single sign-on.
+A new provider starts **disabled**: register it, check it, then enable it.
+
+```python
+import time
+from aplos_nca_saas_sdk.client import AplosClient, AplosApiError
+from aplos_nca_saas_sdk._generated.models.sso_identity_provider_register_request import (
+    SsoIdentityProviderRegisterRequest,
+)
+from aplos_nca_saas_sdk._generated.models.sso_identity_provider_secret_rotate_request import (
+    SsoIdentityProviderSecretRotateRequest,
+)
+
+client = AplosClient(host="api.<your-domain>.aplos-nca.com")
+client.login(username="admin@example.com", password="...")
+sso = client.sso_identity_providers
+
+provider = sso.register(SsoIdentityProviderRegisterRequest(
+    azure_tenant_id="<directory (tenant) id>",
+    client_id="<application (client) id>",
+    client_secret="<client secret value>",          # never returned by the API
+    secret_expires_utc_ts=time.time() + 180 * 86400,  # when the Azure secret expires
+    display_name="Contoso",
+))
+name = provider.provider_name                       # e.g. "AzureAD-contoso"
+
+result = sso.check(name)                            # checks the ids and secret with Azure; creates no user
+if result.passed:
+    sso.enable(name)                                # now offered at sign-in
+
+sso.status()                                        # secret expiry per provider
+sso.rotate_secret(name, SsoIdentityProviderSecretRotateRequest(
+    client_secret="<new secret>", secret_expires_utc_ts=time.time() + 180 * 86400,
+))
+
+sso.disable(name)
+try:
+    sso.delete(name)                                # only a disabled provider can be deleted
+except AplosApiError as error:
+    print(error.code, error.status_code)            # e.g. IDP_ENABLED 409
+```
+
+Errors raise `AplosApiError` with the API's `code` (for example `VALIDATION_ERROR`,
+`IDP_LIMIT_REACHED`, `IAC_MANAGED`, `IDP_ENABLED`) and the HTTP status.
+Do not log the request objects: their `repr` includes the client secret.
 
 
 ## API Integration Testing

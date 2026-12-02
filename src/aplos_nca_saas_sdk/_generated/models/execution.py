@@ -7,9 +7,12 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.execution_status_categories_item import ExecutionStatusCategoriesItem
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.execution_diagnostic_counts import ExecutionDiagnosticCounts
+    from ..models.execution_diagnostic_item import ExecutionDiagnosticItem
     from ..models.execution_input_type_0 import ExecutionInputType0
     from ..models.execution_phase import ExecutionPhase
     from ..models.execution_progress import ExecutionProgress
@@ -32,7 +35,13 @@ class Execution:
             workflow_type (None | str | Unset):
             status (None | str | Unset):
             status_message (None | str | Unset):
-            error_code (None | str | Unset):
+            status_categories (list[ExecutionStatusCategoriesItem] | Unset): Additive attention sub-categories present on
+                the run (any of info/warnings/issues); [] when clean. Orthogonal to `status`.
+            status_code (int | Unset): Additive outcome bitmask (NOT an HTTP code). 0 = clean. Low bits are non-fatal
+                attention categories on a completed run: info=1, warnings=2, issues=4. High bits are terminal non-success:
+                failed=1024, cancelled=2048, rejected=4096. Decode via bitwise AND.
+            error_code (None | str | Unset): Machine-readable rejection reason for subscription/gate rejections (e.g.
+                EXECUTION_LIMIT_REACHED); null otherwise.
             current_phase (None | str | Unset):
             progress (ExecutionProgress | Unset):
             created_utc (None | str | Unset):
@@ -43,9 +52,11 @@ class Execution:
             input_ (ExecutionInputType0 | None | Unset): The original analysis input (e.g. fileId, config references).
             phases (list[ExecutionPhase] | Unset):
             package_available (bool | Unset):
-            error (Any | Unset): First error, if any (same element as errors[0]).
-            errors (list[Any] | Unset):
-            warnings (list[Any] | Unset):
+            diagnostics (list[ExecutionDiagnosticItem] | Unset): Unified, severity-tagged diagnostics for the run (errors,
+                warnings, and info together). Replaces the legacy error/errors/warnings fields (NE-1892). May be capped; the
+                true totals are in `diagnosticCounts`, and the full set is available via the diagnostics-detail endpoint.
+            diagnostic_counts (ExecutionDiagnosticCounts | Unset): Per-severity diagnostic counts for the run (true totals,
+                not capped by the `diagnostics` array length).
             engine_versions (list[Any] | Unset):
             phase_types (list[str] | Unset):
             lifecycle_state (None | str | Unset):  Example: active.
@@ -61,6 +72,8 @@ class Execution:
     workflow_type: None | str | Unset = UNSET
     status: None | str | Unset = UNSET
     status_message: None | str | Unset = UNSET
+    status_categories: list[ExecutionStatusCategoriesItem] | Unset = UNSET
+    status_code: int | Unset = UNSET
     error_code: None | str | Unset = UNSET
     current_phase: None | str | Unset = UNSET
     progress: ExecutionProgress | Unset = UNSET
@@ -72,9 +85,8 @@ class Execution:
     input_: ExecutionInputType0 | None | Unset = UNSET
     phases: list[ExecutionPhase] | Unset = UNSET
     package_available: bool | Unset = UNSET
-    error: Any | Unset = UNSET
-    errors: list[Any] | Unset = UNSET
-    warnings: list[Any] | Unset = UNSET
+    diagnostics: list[ExecutionDiagnosticItem] | Unset = UNSET
+    diagnostic_counts: ExecutionDiagnosticCounts | Unset = UNSET
     engine_versions: list[Any] | Unset = UNSET
     phase_types: list[str] | Unset = UNSET
     lifecycle_state: None | str | Unset = UNSET
@@ -128,6 +140,15 @@ class Execution:
             status_message = UNSET
         else:
             status_message = self.status_message
+
+        status_categories: list[str] | Unset = UNSET
+        if not isinstance(self.status_categories, Unset):
+            status_categories = []
+            for status_categories_item_data in self.status_categories:
+                status_categories_item = status_categories_item_data.value
+                status_categories.append(status_categories_item)
+
+        status_code = self.status_code
 
         error_code: None | str | Unset
         if isinstance(self.error_code, Unset):
@@ -192,15 +213,16 @@ class Execution:
 
         package_available = self.package_available
 
-        error = self.error
+        diagnostics: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.diagnostics, Unset):
+            diagnostics = []
+            for diagnostics_item_data in self.diagnostics:
+                diagnostics_item = diagnostics_item_data.to_dict()
+                diagnostics.append(diagnostics_item)
 
-        errors: list[Any] | Unset = UNSET
-        if not isinstance(self.errors, Unset):
-            errors = self.errors
-
-        warnings: list[Any] | Unset = UNSET
-        if not isinstance(self.warnings, Unset):
-            warnings = self.warnings
+        diagnostic_counts: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.diagnostic_counts, Unset):
+            diagnostic_counts = self.diagnostic_counts.to_dict()
 
         engine_versions: list[Any] | Unset = UNSET
         if not isinstance(self.engine_versions, Unset):
@@ -250,6 +272,10 @@ class Execution:
             field_dict["status"] = status
         if status_message is not UNSET:
             field_dict["statusMessage"] = status_message
+        if status_categories is not UNSET:
+            field_dict["statusCategories"] = status_categories
+        if status_code is not UNSET:
+            field_dict["statusCode"] = status_code
         if error_code is not UNSET:
             field_dict["errorCode"] = error_code
         if current_phase is not UNSET:
@@ -272,12 +298,10 @@ class Execution:
             field_dict["phases"] = phases
         if package_available is not UNSET:
             field_dict["packageAvailable"] = package_available
-        if error is not UNSET:
-            field_dict["error"] = error
-        if errors is not UNSET:
-            field_dict["errors"] = errors
-        if warnings is not UNSET:
-            field_dict["warnings"] = warnings
+        if diagnostics is not UNSET:
+            field_dict["diagnostics"] = diagnostics
+        if diagnostic_counts is not UNSET:
+            field_dict["diagnosticCounts"] = diagnostic_counts
         if engine_versions is not UNSET:
             field_dict["engineVersions"] = engine_versions
         if phase_types is not UNSET:
@@ -293,6 +317,8 @@ class Execution:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.execution_diagnostic_counts import ExecutionDiagnosticCounts
+        from ..models.execution_diagnostic_item import ExecutionDiagnosticItem
         from ..models.execution_input_type_0 import ExecutionInputType0
         from ..models.execution_phase import ExecutionPhase
         from ..models.execution_progress import ExecutionProgress
@@ -362,6 +388,19 @@ class Execution:
             return cast(None | str | Unset, data)
 
         status_message = _parse_status_message(d.pop("statusMessage", UNSET))
+
+        _status_categories = d.pop("statusCategories", UNSET)
+        status_categories: list[ExecutionStatusCategoriesItem] | Unset = UNSET
+        if _status_categories is not UNSET:
+            status_categories = []
+            for status_categories_item_data in _status_categories:
+                status_categories_item = ExecutionStatusCategoriesItem(
+                    status_categories_item_data
+                )
+
+                status_categories.append(status_categories_item)
+
+        status_code = d.pop("statusCode", UNSET)
 
         def _parse_error_code(data: object) -> None | str | Unset:
             if data is None:
@@ -461,11 +500,23 @@ class Execution:
 
         package_available = d.pop("packageAvailable", UNSET)
 
-        error = d.pop("error", UNSET)
+        _diagnostics = d.pop("diagnostics", UNSET)
+        diagnostics: list[ExecutionDiagnosticItem] | Unset = UNSET
+        if _diagnostics is not UNSET:
+            diagnostics = []
+            for diagnostics_item_data in _diagnostics:
+                diagnostics_item = ExecutionDiagnosticItem.from_dict(
+                    diagnostics_item_data
+                )
 
-        errors = cast(list[Any], d.pop("errors", UNSET))
+                diagnostics.append(diagnostics_item)
 
-        warnings = cast(list[Any], d.pop("warnings", UNSET))
+        _diagnostic_counts = d.pop("diagnosticCounts", UNSET)
+        diagnostic_counts: ExecutionDiagnosticCounts | Unset
+        if isinstance(_diagnostic_counts, Unset):
+            diagnostic_counts = UNSET
+        else:
+            diagnostic_counts = ExecutionDiagnosticCounts.from_dict(_diagnostic_counts)
 
         engine_versions = cast(list[Any], d.pop("engineVersions", UNSET))
 
@@ -509,6 +560,8 @@ class Execution:
             workflow_type=workflow_type,
             status=status,
             status_message=status_message,
+            status_categories=status_categories,
+            status_code=status_code,
             error_code=error_code,
             current_phase=current_phase,
             progress=progress,
@@ -520,9 +573,8 @@ class Execution:
             input_=input_,
             phases=phases,
             package_available=package_available,
-            error=error,
-            errors=errors,
-            warnings=warnings,
+            diagnostics=diagnostics,
+            diagnostic_counts=diagnostic_counts,
             engine_versions=engine_versions,
             phase_types=phase_types,
             lifecycle_state=lifecycle_state,

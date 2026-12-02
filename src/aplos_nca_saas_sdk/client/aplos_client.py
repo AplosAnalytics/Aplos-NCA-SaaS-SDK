@@ -26,6 +26,7 @@ from typing import Optional
 
 from aplos_nca_saas_sdk._generated.client import AuthenticatedClient
 from aplos_nca_saas_sdk.client.domains import (
+    SsoIdentityProvidersClient,
     SubscriptionsClient,
     TenantsClient,
     UsersClient,
@@ -59,12 +60,12 @@ class AplosClient:
             tenant_id: Session tenant id (auto-set on ``login()``).
             user_id: Session user id (auto-set on ``login()``).
             base_url: Override the API base URL. Defaults to
-                ``https://{host}/api``.
+                ``https://{host}`` (routes already start with ``/v3``).
             verify_ssl: Verify TLS certs (True in production).
             timeout: Per-request timeout in seconds.
         """
         self._host = host
-        self._base_url = base_url or f"https://{host}/api"
+        self._base_url = base_url or f"https://{host}"
         self._verify_ssl = verify_ssl
         self._timeout = timeout
 
@@ -82,6 +83,7 @@ class AplosClient:
         self.tenants = TenantsClient(self)  # type: ignore[arg-type]
         self.subscriptions = SubscriptionsClient(self)  # type: ignore[arg-type]
         self.workflow = WorkflowClient(self)  # type: ignore[arg-type]
+        self.sso_identity_providers = SsoIdentityProvidersClient(self)  # type: ignore[arg-type]
 
     # ------------------------------------------------------------------ auth
 
@@ -101,8 +103,11 @@ class AplosClient:
     def _build_transport(self) -> None:
         if not self._token:
             raise RuntimeError("Cannot build transport without a token; call login().")
-        kwargs = {"base_url": self._base_url, "token": self._token,
-                  "verify_ssl": self._verify_ssl}
+        kwargs = {
+            "base_url": self._base_url,
+            "token": self._token,
+            "verify_ssl": self._verify_ssl,
+        }
         transport = AuthenticatedClient(**kwargs)  # type: ignore[arg-type]
         if self._timeout is not None:
             import httpx
