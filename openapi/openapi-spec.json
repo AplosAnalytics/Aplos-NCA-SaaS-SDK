@@ -3200,6 +3200,114 @@
         }
       }
     },
+    "/v3/platform/sso/identity-providers/{provider-name}/adopt": {
+      "post": {
+        "operationId": "adoptSsoIdentityProviderPost",
+        "x-display-name": "Adopt SSO Identity Provider",
+        "summary": "SSO: Adopt an existing identity provider into the registry; dry run by default (platform admins)",
+        "tags": [
+          "sso-identity-providers"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "dynamodb": "write",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "name": "Cognito",
+            "description": "Read SSO identity providers and the web client provider list (read-only)",
+            "sid": "SsoIdpAdoptCognito",
+            "actions": [
+              "cognito-idp:DescribeIdentityProvider",
+              "cognito-idp:ListIdentityProviders",
+              "cognito-idp:DescribeUserPoolClient"
+            ],
+            "resources": [
+              "arn:aws:cognito-idp:{{AWS_REGION}}:{{AWS_ACCOUNT}}:userpool/*"
+            ]
+          },
+          {
+            "name": "SecretsManager",
+            "description": "Check that an SSO client secret exists (no read of the value)",
+            "sid": "SsoIdpAdoptSecrets",
+            "actions": [
+              "secretsmanager:DescribeSecret"
+            ],
+            "resources": [
+              "arn:aws:secretsmanager:{{AWS_REGION}}:{{AWS_ACCOUNT}}:secret:aplos-nca-saas/{{DEPLOYMENT_NAMESPACE}}/sso/*"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "provider-name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SsoIdentityProviderAdoptRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CognitoJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/SsoIdentityProviderAdoptionReport"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}/check": {
       "post": {
         "operationId": "checkSsoIdentityProviderPost",
@@ -3260,7 +3368,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Successful response",
             "content": {
               "application/json": {
@@ -3377,15 +3485,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessEnvelope"
-                }
-              }
-            }
+          "204": {
+            "description": "Successful response"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -3935,6 +4036,99 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v3/platform/sso/unregistered-providers": {
+      "get": {
+        "operationId": "listUnregisteredSsoIdentityProvidersGet",
+        "x-display-name": "List Unregistered SSO Identity Providers",
+        "summary": "SSO: Identity providers on the user pool without a registry record, for adoption (platform admins)",
+        "tags": [
+          "sso-identity-providers"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "name": "Cognito",
+            "description": "Read SSO identity providers and the web client provider list (read-only)",
+            "sid": "SsoIdpUnregisteredCognito",
+            "actions": [
+              "cognito-idp:DescribeIdentityProvider",
+              "cognito-idp:ListIdentityProviders",
+              "cognito-idp:DescribeUserPoolClient"
+            ],
+            "resources": [
+              "arn:aws:cognito-idp:{{AWS_REGION}}:{{AWS_ACCOUNT}}:userpool/*"
+            ]
+          },
+          {
+            "name": "SecretsManager",
+            "description": "Check that an SSO client secret exists (no read of the value)",
+            "sid": "SsoIdpUnregisteredSecrets",
+            "actions": [
+              "secretsmanager:DescribeSecret"
+            ],
+            "resources": [
+              "arn:aws:secretsmanager:{{AWS_REGION}}:{{AWS_ACCOUNT}}:secret:aplos-nca-saas/{{DEPLOYMENT_NAMESPACE}}/sso/*"
+            ]
+          }
+        ],
+        "security": [
+          {
+            "CognitoJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationEnvelope"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "identityProviders": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/SsoUnregisteredIdentityProvider"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -11631,6 +11825,93 @@
         ],
         "additionalProperties": true
       },
+      "SsoIdentityProviderAdoptRequest": {
+        "type": "object",
+        "description": "Adopt an existing identity provider into the registry. Nothing changes in Cognito or Secrets Manager; the current secret stays as it is.",
+        "properties": {
+          "aplosTenantId": {
+            "type": "string",
+            "description": "Aplos tenant that owns the provider. Required when no record exists yet."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "tenant",
+              "platform"
+            ],
+            "default": "platform"
+          },
+          "displayName": {
+            "type": "string",
+            "default": "Microsoft",
+            "description": "Sign-in button label."
+          },
+          "loginVisibility": {
+            "type": "string",
+            "enum": [
+              "listed",
+              "hidden"
+            ],
+            "default": "listed"
+          },
+          "secretPath": {
+            "type": "string",
+            "description": "Secrets Manager name of the existing client secret. Defaults to the deployment's recorded path. Must exist and be under this deployment's SSO prefix."
+          },
+          "secretExpiresUtcTs": {
+            "type": "number",
+            "description": "When the existing secret expires (Unix seconds), so expiry warnings work."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "true returns what would be written without writing it."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SsoIdentityProviderAdoptionReport": {
+        "type": "object",
+        "description": "What adoption wrote, or would write in a dry run. Only empty record fields are filled.",
+        "properties": {
+          "providerName": {
+            "type": "string"
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "recordExisted": {
+            "type": "boolean"
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "changes": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Record fields that are (or would be) filled, with their values."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "secretPath": {
+            "type": "string",
+            "description": "The existing secret the record points at (the value is never returned)."
+          }
+        },
+        "required": [
+          "providerName",
+          "dryRun",
+          "recordExisted",
+          "applied",
+          "changes",
+          "warnings"
+        ],
+        "additionalProperties": true
+      },
       "SsoIdentityProviderCheckResult": {
         "type": "object",
         "description": "Result of checking an identity provider with Azure AD (NE-1991). A failed check is still HTTP 200 with passed=false. No user is created and no token is returned.",
@@ -11838,6 +12119,67 @@
             "description": "enabled adds the provider to the login app client; disabled removes it."
           }
         }
+      },
+      "SsoUnregisteredIdentityProvider": {
+        "type": "object",
+        "description": "An identity provider on the user pool that has no registry record yet, typically one the deployment created. Shows what adoption would record. The secret value is never returned.",
+        "properties": {
+          "providerName": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string",
+            "nullable": true
+          },
+          "clientId": {
+            "type": "string",
+            "nullable": true
+          },
+          "issuer": {
+            "type": "string",
+            "nullable": true
+          },
+          "azureTenantId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Azure AD directory id, when the issuer is an Azure AD v2.0 issuer."
+          },
+          "onAppClient": {
+            "type": "boolean",
+            "description": "Whether the provider is on the login app client (offered at sign-in)."
+          },
+          "definedByDeployment": {
+            "type": "boolean",
+            "description": "Whether the deployment's configuration defines this provider."
+          },
+          "adoptable": {
+            "type": "boolean"
+          },
+          "defaultSecretPath": {
+            "type": "string",
+            "nullable": true,
+            "description": "Secrets Manager name adoption records unless another path is given."
+          },
+          "defaultSecretExists": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why the provider could not be described."
+          }
+        },
+        "required": [
+          "providerName",
+          "onAppClient",
+          "adoptable"
+        ],
+        "additionalProperties": true
       },
       "Subscription": {
         "type": "object",

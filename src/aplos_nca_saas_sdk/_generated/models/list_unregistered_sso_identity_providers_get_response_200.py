@@ -12,25 +12,25 @@ from typing_extensions import Self
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.sso_identity_provider_check_result import (
-        SsoIdentityProviderCheckResult,
+    from ..models.list_unregistered_sso_identity_providers_get_response_200_data import (
+        ListUnregisteredSsoIdentityProvidersGetResponse200Data,
     )
     from ..models.success_envelope_diagnostics import SuccessEnvelopeDiagnostics
     from ..models.success_envelope_metadata import SuccessEnvelopeMetadata
 
 
-T = TypeVar("T", bound="CheckSsoIdentityProviderPostResponse200")
+T = TypeVar("T", bound="ListUnregisteredSsoIdentityProvidersGetResponse200")
 
 
 @_attrs_define
-class CheckSsoIdentityProviderPostResponse200:
+class ListUnregisteredSsoIdentityProvidersGetResponse200:
     """
     Attributes:
         success (bool):  Example: True.
         status_code (int):  Example: 200.
         timestamp (datetime.datetime):
-        data (SsoIdentityProviderCheckResult | Unset): Result of checking an identity provider with Azure AD (NE-1991).
-            A failed check is still HTTP 200 with passed=false. No user is created and no token is returned.
+        data (ListUnregisteredSsoIdentityProvidersGetResponse200Data | Unset): Operation payload (shape varies by
+            endpoint).
         message (str | Unset):
         metadata (SuccessEnvelopeMetadata | Unset):
         diagnostics (SuccessEnvelopeDiagnostics | Unset):
@@ -39,7 +39,7 @@ class CheckSsoIdentityProviderPostResponse200:
     success: bool
     status_code: int
     timestamp: datetime.datetime
-    data: SsoIdentityProviderCheckResult | Unset = UNSET
+    data: ListUnregisteredSsoIdentityProvidersGetResponse200Data | Unset = UNSET
     message: str | Unset = UNSET
     metadata: SuccessEnvelopeMetadata | Unset = UNSET
     diagnostics: SuccessEnvelopeDiagnostics | Unset = UNSET
@@ -88,8 +88,8 @@ class CheckSsoIdentityProviderPostResponse200:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
-        from ..models.sso_identity_provider_check_result import (
-            SsoIdentityProviderCheckResult,
+        from ..models.list_unregistered_sso_identity_providers_get_response_200_data import (
+            ListUnregisteredSsoIdentityProvidersGetResponse200Data,
         )
         from ..models.success_envelope_diagnostics import SuccessEnvelopeDiagnostics
         from ..models.success_envelope_metadata import SuccessEnvelopeMetadata
@@ -102,11 +102,13 @@ class CheckSsoIdentityProviderPostResponse200:
         timestamp = isoparse(d.pop("timestamp"))
 
         _data = d.pop("data", UNSET)
-        data: SsoIdentityProviderCheckResult | Unset
+        data: ListUnregisteredSsoIdentityProvidersGetResponse200Data | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
-            data = SsoIdentityProviderCheckResult.from_dict(_data)
+            data = ListUnregisteredSsoIdentityProvidersGetResponse200Data.from_dict(
+                _data
+            )
 
         message = d.pop("message", UNSET)
 
@@ -124,7 +126,7 @@ class CheckSsoIdentityProviderPostResponse200:
         else:
             diagnostics = SuccessEnvelopeDiagnostics.from_dict(_diagnostics)
 
-        check_sso_identity_provider_post_response_200 = cls(
+        list_unregistered_sso_identity_providers_get_response_200 = cls(
             success=success,
             status_code=status_code,
             timestamp=timestamp,
@@ -134,8 +136,8 @@ class CheckSsoIdentityProviderPostResponse200:
             diagnostics=diagnostics,
         )
 
-        check_sso_identity_provider_post_response_200.additional_properties = d
-        return check_sso_identity_provider_post_response_200
+        list_unregistered_sso_identity_providers_get_response_200.additional_properties = d
+        return list_unregistered_sso_identity_providers_get_response_200
 
     @property
     def additional_keys(self) -> list[str]:

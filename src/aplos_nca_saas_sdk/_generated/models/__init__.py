@@ -1,6 +1,9 @@
 """Contains all the data models used in inputs/outputs"""
 
 from .activate_tenant_subscription_post_body import ActivateTenantSubscriptionPostBody
+from .adopt_sso_identity_provider_post_response_200 import (
+    AdoptSsoIdentityProviderPostResponse200,
+)
 from .analysis_queue_request import AnalysisQueueRequest
 from .analysis_queue_request_calculation_block import (
     AnalysisQueueRequestCalculationBlock,
@@ -208,8 +211,8 @@ from .capability_discovery_roles_additional_property import (
     CapabilityDiscoveryRolesAdditionalProperty,
 )
 from .check_sso_identity_provider_post_body import CheckSsoIdentityProviderPostBody
-from .check_sso_identity_provider_post_response_200 import (
-    CheckSsoIdentityProviderPostResponse200,
+from .check_sso_identity_provider_post_response_201 import (
+    CheckSsoIdentityProviderPostResponse201,
 )
 from .cleanup_duplicate_emails_post_body import CleanupDuplicateEmailsPostBody
 from .create_feature_flag_rule_post_response_201 import (
@@ -315,6 +318,12 @@ from .list_sso_identity_providers_get_response_200_data import (
 )
 from .list_tenant_get_response_200 import ListTenantGetResponse200
 from .list_tenant_get_response_200_data import ListTenantGetResponse200Data
+from .list_unregistered_sso_identity_providers_get_response_200 import (
+    ListUnregisteredSsoIdentityProvidersGetResponse200,
+)
+from .list_unregistered_sso_identity_providers_get_response_200_data import (
+    ListUnregisteredSsoIdentityProvidersGetResponse200Data,
+)
 from .list_users_get_response_200 import ListUsersGetResponse200
 from .list_users_get_response_200_data import ListUsersGetResponse200Data
 from .login_mode import LoginMode
@@ -355,6 +364,17 @@ from .rotate_sso_identity_provider_secret_post_response_200 import (
 )
 from .seats_get_get_response_200 import SeatsGetGetResponse200
 from .sso_identity_provider import SsoIdentityProvider
+from .sso_identity_provider_adopt_request import SsoIdentityProviderAdoptRequest
+from .sso_identity_provider_adopt_request_login_visibility import (
+    SsoIdentityProviderAdoptRequestLoginVisibility,
+)
+from .sso_identity_provider_adopt_request_scope import (
+    SsoIdentityProviderAdoptRequestScope,
+)
+from .sso_identity_provider_adoption_report import SsoIdentityProviderAdoptionReport
+from .sso_identity_provider_adoption_report_changes import (
+    SsoIdentityProviderAdoptionReportChanges,
+)
 from .sso_identity_provider_check_result import SsoIdentityProviderCheckResult
 from .sso_identity_provider_check_result_steps_item import (
     SsoIdentityProviderCheckResultStepsItem,
@@ -390,6 +410,7 @@ from .sso_identity_provider_update_request_login_visibility import (
 from .sso_identity_provider_update_request_status import (
     SsoIdentityProviderUpdateRequestStatus,
 )
+from .sso_unregistered_identity_provider import SsoUnregisteredIdentityProvider
 from .subscription import Subscription
 from .subscription_billing_interval import SubscriptionBillingInterval
 from .subscription_metadata import SubscriptionMetadata
@@ -478,6 +499,7 @@ from .workflow_restore_post_body import WorkflowRestorePostBody
 
 __all__ = (
     "ActivateTenantSubscriptionPostBody",
+    "AdoptSsoIdentityProviderPostResponse200",
     "AnalysisQueueRequest",
     "AnalysisQueueRequestCalculationBlock",
     "AnalysisQueueRequestCalculationBlockColumnConfig",
@@ -555,7 +577,7 @@ __all__ = (
     "CapabilityDiscoveryRoles",
     "CapabilityDiscoveryRolesAdditionalProperty",
     "CheckSsoIdentityProviderPostBody",
-    "CheckSsoIdentityProviderPostResponse200",
+    "CheckSsoIdentityProviderPostResponse201",
     "CleanupDuplicateEmailsPostBody",
     "CreateFeatureFlagRulePostResponse201",
     "CustomRole",
@@ -624,6 +646,8 @@ __all__ = (
     "ListSsoIdentityProvidersGetResponse200Data",
     "ListTenantGetResponse200",
     "ListTenantGetResponse200Data",
+    "ListUnregisteredSsoIdentityProvidersGetResponse200",
+    "ListUnregisteredSsoIdentityProvidersGetResponse200Data",
     "ListUsersGetResponse200",
     "ListUsersGetResponse200Data",
     "LoginMode",
@@ -660,6 +684,11 @@ __all__ = (
     "RotateSsoIdentityProviderSecretPostResponse200",
     "SeatsGetGetResponse200",
     "SsoIdentityProvider",
+    "SsoIdentityProviderAdoptRequest",
+    "SsoIdentityProviderAdoptRequestLoginVisibility",
+    "SsoIdentityProviderAdoptRequestScope",
+    "SsoIdentityProviderAdoptionReport",
+    "SsoIdentityProviderAdoptionReportChanges",
     "SsoIdentityProviderCheckResult",
     "SsoIdentityProviderCheckResultStepsItem",
     "SsoIdentityProviderCheckResultStepsItemName",
@@ -677,6 +706,7 @@ __all__ = (
     "SsoIdentityProviderUpdateRequest",
     "SsoIdentityProviderUpdateRequestLoginVisibility",
     "SsoIdentityProviderUpdateRequestStatus",
+    "SsoUnregisteredIdentityProvider",
     "Subscription",
     "SubscriptionBillingInterval",
     "SubscriptionMetadata",

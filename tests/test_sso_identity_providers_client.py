@@ -179,7 +179,9 @@ def test_rotate_secret_returns_provider_on_200():
 
 def test_check_posts_empty_body_and_returns_result():
     result_data = {"providerName": "AzureAD-contoso", "passed": True, "steps": []}
-    recorder = _Recorder(200, _envelope(result_data))
+    recorder = _Recorder(
+        201, _envelope(result_data, 201)
+    )  # POST success default in the handlers
     result = _client(recorder).sso_identity_providers.check("AzureAD-contoso")
 
     assert recorder.last.method == "POST"
@@ -189,15 +191,23 @@ def test_check_posts_empty_body_and_returns_result():
     assert result.provider_name == "AzureAD-contoso"
 
 
-def test_delete_returns_confirmation():
-    recorder = _Recorder(
-        200, _envelope({"providerName": "AzureAD-contoso", "deleted": True})
-    )
+def test_delete_returns_none_on_204():
+    """The handlers answer a successful DELETE with 204."""
+    recorder = _Recorder(204, None)
     result = _client(recorder).sso_identity_providers.delete("AzureAD-contoso")
 
     assert recorder.last.method == "DELETE"
     assert str(recorder.last.url) == f"{BASE}/identity-providers/AzureAD-contoso"
-    assert result == {"providerName": "AzureAD-contoso", "deleted": True}
+    assert result is None
+
+
+def test_check_still_parsed_if_answered_with_200():
+    """The fallback keeps a mismatched success code from dropping the result."""
+    recorder = _Recorder(
+        200, _envelope({"providerName": "AzureAD-contoso", "passed": True, "steps": []})
+    )
+    result = _client(recorder).sso_identity_providers.check("AzureAD-contoso")
+    assert result == {"providerName": "AzureAD-contoso", "passed": True, "steps": []}
 
 
 def test_status_unwraps_identity_providers():

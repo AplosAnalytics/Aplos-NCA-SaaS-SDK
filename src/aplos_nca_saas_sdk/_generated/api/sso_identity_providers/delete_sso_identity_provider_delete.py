@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 from urllib.parse import quote
 
 import httpx
@@ -7,7 +7,6 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_envelope import ErrorEnvelope
-from ...models.success_envelope import SuccessEnvelope
 from ...types import Response
 
 
@@ -29,11 +28,10 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ErrorEnvelope | SuccessEnvelope | None:
-    if response.status_code == 200:
-        response_200 = SuccessEnvelope.from_dict(response.json())
-
-        return response_200
+) -> Any | ErrorEnvelope | None:
+    if response.status_code == 204:
+        response_204 = cast(Any, None)
+        return response_204
 
     if response.status_code == 401:
         response_401 = ErrorEnvelope.from_dict(response.json())
@@ -63,7 +61,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ErrorEnvelope | SuccessEnvelope]:
+) -> Response[Any | ErrorEnvelope]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,7 +75,7 @@ def sync_detailed(
     provider_name: str,
     *,
     client: AuthenticatedClient,
-) -> Response[ErrorEnvelope | SuccessEnvelope]:
+) -> Response[Any | ErrorEnvelope]:
     """SSO (NE-1991): Delete SSO Identity Provider
 
     Args:
@@ -89,7 +87,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorEnvelope | SuccessEnvelope]
+        Response[Any | ErrorEnvelope]
     """
 
     kwargs = _get_kwargs(
@@ -109,7 +107,7 @@ def sync(
     provider_name: str,
     *,
     client: AuthenticatedClient,
-) -> ErrorEnvelope | SuccessEnvelope | None:
+) -> Any | ErrorEnvelope | None:
     """SSO (NE-1991): Delete SSO Identity Provider
 
     Args:
@@ -121,7 +119,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorEnvelope | SuccessEnvelope
+        Any | ErrorEnvelope
     """
 
     return sync_detailed(
@@ -136,7 +134,7 @@ async def asyncio_detailed(
     provider_name: str,
     *,
     client: AuthenticatedClient,
-) -> Response[ErrorEnvelope | SuccessEnvelope]:
+) -> Response[Any | ErrorEnvelope]:
     """SSO (NE-1991): Delete SSO Identity Provider
 
     Args:
@@ -148,7 +146,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorEnvelope | SuccessEnvelope]
+        Response[Any | ErrorEnvelope]
     """
 
     kwargs = _get_kwargs(
@@ -166,7 +164,7 @@ async def asyncio(
     provider_name: str,
     *,
     client: AuthenticatedClient,
-) -> ErrorEnvelope | SuccessEnvelope | None:
+) -> Any | ErrorEnvelope | None:
     """SSO (NE-1991): Delete SSO Identity Provider
 
     Args:
@@ -178,7 +176,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorEnvelope | SuccessEnvelope
+        Any | ErrorEnvelope
     """
 
     return (

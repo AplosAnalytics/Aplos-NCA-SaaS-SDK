@@ -9,8 +9,8 @@ from ...client import AuthenticatedClient, Client
 from ...models.check_sso_identity_provider_post_body import (
     CheckSsoIdentityProviderPostBody,
 )
-from ...models.check_sso_identity_provider_post_response_200 import (
-    CheckSsoIdentityProviderPostResponse200,
+from ...models.check_sso_identity_provider_post_response_201 import (
+    CheckSsoIdentityProviderPostResponse201,
 )
 from ...models.error_envelope import ErrorEnvelope
 from ...types import Response
@@ -42,13 +42,13 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope | None:
-    if response.status_code == 200:
-        response_200 = CheckSsoIdentityProviderPostResponse200.from_dict(
+) -> CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope | None:
+    if response.status_code == 201:
+        response_201 = CheckSsoIdentityProviderPostResponse201.from_dict(
             response.json()
         )
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = ErrorEnvelope.from_dict(response.json())
@@ -83,7 +83,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope]:
+) -> Response[CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -98,7 +98,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: CheckSsoIdentityProviderPostBody,
-) -> Response[CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope]:
+) -> Response[CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope]:
     """SSO (NE-1991): Check SSO Identity Provider credentials with Azure AD
 
     Args:
@@ -111,7 +111,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope]
+        Response[CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope]
     """
 
     kwargs = _get_kwargs(
@@ -133,7 +133,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: CheckSsoIdentityProviderPostBody,
-) -> CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope | None:
+) -> CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope | None:
     """SSO (NE-1991): Check SSO Identity Provider credentials with Azure AD
 
     Args:
@@ -146,7 +146,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope
+        CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope
     """
 
     return sync_detailed(
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: CheckSsoIdentityProviderPostBody,
-) -> Response[CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope]:
+) -> Response[CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope]:
     """SSO (NE-1991): Check SSO Identity Provider credentials with Azure AD
 
     Args:
@@ -176,7 +176,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope]
+        Response[CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope]
     """
 
     kwargs = _get_kwargs(
@@ -196,7 +196,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: CheckSsoIdentityProviderPostBody,
-) -> CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope | None:
+) -> CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope | None:
     """SSO (NE-1991): Check SSO Identity Provider credentials with Azure AD
 
     Args:
@@ -209,7 +209,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CheckSsoIdentityProviderPostResponse200 | ErrorEnvelope
+        CheckSsoIdentityProviderPostResponse201 | ErrorEnvelope
     """
 
     return (

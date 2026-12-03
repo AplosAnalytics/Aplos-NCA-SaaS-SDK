@@ -58,7 +58,7 @@ class _FakeSsoApi:
             return httpx.Response(201, json=_envelope(_provider("disabled"), 201))
         if path.endswith("/check"):
             return httpx.Response(
-                200,
+                201,  # POST success default in the handlers
                 json=_envelope(
                     {
                         "providerName": PROVIDER_NAME,
@@ -87,9 +87,7 @@ class _FakeSsoApi:
             )
         if request.method == "DELETE":
             self.status = "deleted"
-            return httpx.Response(
-                200, json=_envelope({"providerName": PROVIDER_NAME, "deleted": True})
-            )
+            return httpx.Response(204)
         return httpx.Response(404, json={"message": "unexpected route"})
 
 
