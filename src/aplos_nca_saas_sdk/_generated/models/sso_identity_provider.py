@@ -42,7 +42,7 @@ class SsoIdentityProvider:
             login_visibility (SsoIdentityProviderLoginVisibility | Unset): Deprecated: use loginPlacement (listed = home,
                 hidden = none). Do not send both.
             login_placement (SsoIdentityProviderLoginPlacement | Unset): Login page that shows this provider's button: home
-                (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
+                (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
             email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
                 per deployment. Only platform administrators can set them. NE-2069.
             secret_set_utc_ts (float | Unset): When the current secret was stored (Unix seconds).

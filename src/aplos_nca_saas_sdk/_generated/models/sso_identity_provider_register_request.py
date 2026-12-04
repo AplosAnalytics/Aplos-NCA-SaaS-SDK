@@ -35,8 +35,8 @@ class SsoIdentityProviderRegisterRequest:
             login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset): Deprecated: use loginPlacement
                 (listed = home, hidden = none). Do not send both.
             login_placement (SsoIdentityProviderRegisterRequestLoginPlacement | Unset): Login page that shows this
-                provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
-                Default none.
+                provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the
+                /sso/<provider> link). NE-2069. Default none.
             email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
                 per deployment. Only platform administrators can set them. NE-2069.
             auto_provision (bool | Unset):

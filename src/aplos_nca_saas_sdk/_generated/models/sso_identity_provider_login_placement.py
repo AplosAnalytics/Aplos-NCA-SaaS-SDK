@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class SsoIdentityProviderLoginPlacement(str, Enum):
+    BOTH = "both"
     FORM = "form"
     HOME = "home"
     NONE = "none"

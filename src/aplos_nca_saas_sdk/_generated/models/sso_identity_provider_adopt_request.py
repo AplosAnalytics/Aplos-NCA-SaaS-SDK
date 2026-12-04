@@ -32,8 +32,8 @@ class SsoIdentityProviderAdoptRequest:
             login_visibility (SsoIdentityProviderAdoptRequestLoginVisibility | Unset): Deprecated: use loginPlacement
                 (listed = home, hidden = none). Do not send both.
             login_placement (SsoIdentityProviderAdoptRequestLoginPlacement | Unset): Login page that shows this provider's
-                button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default: what
-                the record already implies, else home.
+                button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link).
+                NE-2069. Default: what the record already implies, else home.
             secret_path (str | Unset): Secrets Manager name of the existing client secret. Defaults to the deployment's
                 recorded path. Must exist and be under this deployment's SSO prefix.
             secret_expires_utc_ts (float | Unset): When the existing secret expires (Unix seconds), so expiry warnings work.

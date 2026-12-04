@@ -11914,9 +11914,10 @@
             "enum": [
               "home",
               "form",
+              "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
           },
           "emailDomains": {
             "type": "array",
@@ -12008,9 +12009,10 @@
             "enum": [
               "home",
               "form",
+              "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default: what the record already implies, else home."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default: what the record already implies, else home."
           },
           "secretPath": {
             "type": "string",
@@ -12153,9 +12155,10 @@
             "enum": [
               "home",
               "form",
+              "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default none."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default none."
           },
           "emailDomains": {
             "type": "array",
@@ -12248,9 +12251,10 @@
             "enum": [
               "home",
               "form",
+              "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
           },
           "emailDomains": {
             "type": "array",
@@ -12310,9 +12314,10 @@
             "enum": [
               "home",
               "form",
+              "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
           },
           "emailDomains": {
             "type": "array",

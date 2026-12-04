@@ -38,7 +38,7 @@ class SsoIdentityProviderStatus:
         tenant_locked (bool | Unset): true: signs in only the owning tenant's users. false: each user signs in to their
             own tenant.
         login_placement (SsoIdentityProviderStatusLoginPlacement | Unset): Login page that shows this provider's button:
-            home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
+            home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
         email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
             per deployment. Only platform administrators can set them. NE-2069.
         days_until_expiry (int | None | Unset):
