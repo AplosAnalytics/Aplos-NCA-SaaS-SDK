@@ -400,6 +400,7 @@ from .sso_identity_provider_sso_identity_provider_state import (
 )
 from .sso_identity_provider_status import SsoIdentityProviderStatus
 from .sso_identity_provider_status_managed_by import SsoIdentityProviderStatusManagedBy
+from .sso_identity_provider_status_scope import SsoIdentityProviderStatusScope
 from .sso_identity_provider_status_secret_status import (
     SsoIdentityProviderStatusSecretStatus,
 )
@@ -702,6 +703,7 @@ __all__ = (
     "SsoIdentityProviderSsoIdentityProviderState",
     "SsoIdentityProviderStatus",
     "SsoIdentityProviderStatusManagedBy",
+    "SsoIdentityProviderStatusScope",
     "SsoIdentityProviderStatusSecretStatus",
     "SsoIdentityProviderUpdateRequest",
     "SsoIdentityProviderUpdateRequestLoginVisibility",

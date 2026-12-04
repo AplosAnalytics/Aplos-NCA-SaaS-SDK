@@ -10,6 +10,7 @@ from typing_extensions import Self
 from ..models.sso_identity_provider_status_managed_by import (
     SsoIdentityProviderStatusManagedBy,
 )
+from ..models.sso_identity_provider_status_scope import SsoIdentityProviderStatusScope
 from ..models.sso_identity_provider_status_secret_status import (
     SsoIdentityProviderStatusSecretStatus,
 )
@@ -30,6 +31,9 @@ class SsoIdentityProviderStatus:
         display_name (str | Unset):
         status (str | Unset):
         managed_by (SsoIdentityProviderStatusManagedBy | Unset):
+        scope (SsoIdentityProviderStatusScope | Unset):
+        tenant_locked (bool | Unset): true: signs in only the owning tenant's users. false: each user signs in to their
+            own tenant.
         days_until_expiry (int | None | Unset):
         secret_expires_utc_ts (float | None | Unset):
     """
@@ -40,6 +44,8 @@ class SsoIdentityProviderStatus:
     display_name: str | Unset = UNSET
     status: str | Unset = UNSET
     managed_by: SsoIdentityProviderStatusManagedBy | Unset = UNSET
+    scope: SsoIdentityProviderStatusScope | Unset = UNSET
+    tenant_locked: bool | Unset = UNSET
     days_until_expiry: int | None | Unset = UNSET
     secret_expires_utc_ts: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -58,6 +64,12 @@ class SsoIdentityProviderStatus:
         managed_by: str | Unset = UNSET
         if not isinstance(self.managed_by, Unset):
             managed_by = self.managed_by.value
+
+        scope: str | Unset = UNSET
+        if not isinstance(self.scope, Unset):
+            scope = self.scope.value
+
+        tenant_locked = self.tenant_locked
 
         days_until_expiry: int | None | Unset
         if isinstance(self.days_until_expiry, Unset):
@@ -87,6 +99,10 @@ class SsoIdentityProviderStatus:
             field_dict["status"] = status
         if managed_by is not UNSET:
             field_dict["managedBy"] = managed_by
+        if scope is not UNSET:
+            field_dict["scope"] = scope
+        if tenant_locked is not UNSET:
+            field_dict["tenantLocked"] = tenant_locked
         if days_until_expiry is not UNSET:
             field_dict["daysUntilExpiry"] = days_until_expiry
         if secret_expires_utc_ts is not UNSET:
@@ -113,6 +129,15 @@ class SsoIdentityProviderStatus:
             managed_by = UNSET
         else:
             managed_by = SsoIdentityProviderStatusManagedBy(_managed_by)
+
+        _scope = d.pop("scope", UNSET)
+        scope: SsoIdentityProviderStatusScope | Unset
+        if isinstance(_scope, Unset):
+            scope = UNSET
+        else:
+            scope = SsoIdentityProviderStatusScope(_scope)
+
+        tenant_locked = d.pop("tenantLocked", UNSET)
 
         def _parse_days_until_expiry(data: object) -> int | None | Unset:
             if data is None:
@@ -141,6 +166,8 @@ class SsoIdentityProviderStatus:
             display_name=display_name,
             status=status,
             managed_by=managed_by,
+            scope=scope,
+            tenant_locked=tenant_locked,
             days_until_expiry=days_until_expiry,
             secret_expires_utc_ts=secret_expires_utc_ts,
         )

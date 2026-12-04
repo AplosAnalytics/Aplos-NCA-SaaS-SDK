@@ -12056,6 +12056,18 @@
               "iac"
             ]
           },
+          "scope": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "tenant",
+              "platform"
+            ]
+          },
+          "tenantLocked": {
+            "type": "boolean",
+            "description": "true: signs in only the owning tenant's users. false: each user signs in to their own tenant."
+          },
           "secretStatus": {
             "type": "string",
             "enum": [
