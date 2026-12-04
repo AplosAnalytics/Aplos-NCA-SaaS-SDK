@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.sso_identity_provider_login_placement import (
+    SsoIdentityProviderLoginPlacement,
+)
 from ..models.sso_identity_provider_login_visibility import (
     SsoIdentityProviderLoginVisibility,
 )
@@ -36,7 +39,12 @@ class SsoIdentityProvider:
             azure_tenant_id (str | Unset): Azure directory (tenant) GUID.
             client_id (str | Unset): Azure application (client) id.
             display_name (str | Unset): Login button text.
-            login_visibility (SsoIdentityProviderLoginVisibility | Unset):
+            login_visibility (SsoIdentityProviderLoginVisibility | Unset): Deprecated: use loginPlacement (listed = home,
+                hidden = none). Do not send both.
+            login_placement (SsoIdentityProviderLoginPlacement | Unset): Login page that shows this provider's button: home
+                (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
+            email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
+                per deployment. Only platform administrators can set them. NE-2069.
             secret_set_utc_ts (float | Unset): When the current secret was stored (Unix seconds).
             secret_expires_utc_ts (float | Unset): When the current secret expires (Unix seconds).
             managed_by (SsoIdentityProviderManagedBy | Unset): iac: created by the deployment; secret and client id are
@@ -56,6 +64,8 @@ class SsoIdentityProvider:
     client_id: str | Unset = UNSET
     display_name: str | Unset = UNSET
     login_visibility: SsoIdentityProviderLoginVisibility | Unset = UNSET
+    login_placement: SsoIdentityProviderLoginPlacement | Unset = UNSET
+    email_domains: list[str] | Unset = UNSET
     secret_set_utc_ts: float | Unset = UNSET
     secret_expires_utc_ts: float | Unset = UNSET
     managed_by: SsoIdentityProviderManagedBy | Unset = UNSET
@@ -87,6 +97,14 @@ class SsoIdentityProvider:
         login_visibility: str | Unset = UNSET
         if not isinstance(self.login_visibility, Unset):
             login_visibility = self.login_visibility.value
+
+        login_placement: str | Unset = UNSET
+        if not isinstance(self.login_placement, Unset):
+            login_placement = self.login_placement.value
+
+        email_domains: list[str] | Unset = UNSET
+        if not isinstance(self.email_domains, Unset):
+            email_domains = self.email_domains
 
         secret_set_utc_ts = self.secret_set_utc_ts
 
@@ -127,6 +145,10 @@ class SsoIdentityProvider:
             field_dict["displayName"] = display_name
         if login_visibility is not UNSET:
             field_dict["loginVisibility"] = login_visibility
+        if login_placement is not UNSET:
+            field_dict["loginPlacement"] = login_placement
+        if email_domains is not UNSET:
+            field_dict["emailDomains"] = email_domains
         if secret_set_utc_ts is not UNSET:
             field_dict["secretSetUtcTs"] = secret_set_utc_ts
         if secret_expires_utc_ts is not UNSET:
@@ -175,6 +197,15 @@ class SsoIdentityProvider:
         else:
             login_visibility = SsoIdentityProviderLoginVisibility(_login_visibility)
 
+        _login_placement = d.pop("loginPlacement", UNSET)
+        login_placement: SsoIdentityProviderLoginPlacement | Unset
+        if isinstance(_login_placement, Unset):
+            login_placement = UNSET
+        else:
+            login_placement = SsoIdentityProviderLoginPlacement(_login_placement)
+
+        email_domains = cast(list[str], d.pop("emailDomains", UNSET))
+
         secret_set_utc_ts = d.pop("secretSetUtcTs", UNSET)
 
         secret_expires_utc_ts = d.pop("secretExpiresUtcTs", UNSET)
@@ -204,6 +235,8 @@ class SsoIdentityProvider:
             client_id=client_id,
             display_name=display_name,
             login_visibility=login_visibility,
+            login_placement=login_placement,
+            email_domains=email_domains,
             secret_set_utc_ts=secret_set_utc_ts,
             secret_expires_utc_ts=secret_expires_utc_ts,
             managed_by=managed_by,

@@ -242,6 +242,7 @@ from .diagnostics_reconciliation_status_counts import (
     DiagnosticsReconciliationStatusCounts,
 )
 from .diagnostics_reconciliation_verdict import DiagnosticsReconciliationVerdict
+from .discover_sso_provider_post_response_200 import DiscoverSsoProviderPostResponse200
 from .error_envelope import ErrorEnvelope
 from .error_envelope_error import ErrorEnvelopeError
 from .error_envelope_error_details_type_0 import ErrorEnvelopeErrorDetailsType0
@@ -363,8 +364,13 @@ from .rotate_sso_identity_provider_secret_post_response_200 import (
     RotateSsoIdentityProviderSecretPostResponse200,
 )
 from .seats_get_get_response_200 import SeatsGetGetResponse200
+from .sso_discovery_request import SsoDiscoveryRequest
+from .sso_discovery_response import SsoDiscoveryResponse
 from .sso_identity_provider import SsoIdentityProvider
 from .sso_identity_provider_adopt_request import SsoIdentityProviderAdoptRequest
+from .sso_identity_provider_adopt_request_login_placement import (
+    SsoIdentityProviderAdoptRequestLoginPlacement,
+)
 from .sso_identity_provider_adopt_request_login_visibility import (
     SsoIdentityProviderAdoptRequestLoginVisibility,
 )
@@ -382,9 +388,13 @@ from .sso_identity_provider_check_result_steps_item import (
 from .sso_identity_provider_check_result_steps_item_name import (
     SsoIdentityProviderCheckResultStepsItemName,
 )
+from .sso_identity_provider_login_placement import SsoIdentityProviderLoginPlacement
 from .sso_identity_provider_login_visibility import SsoIdentityProviderLoginVisibility
 from .sso_identity_provider_managed_by import SsoIdentityProviderManagedBy
 from .sso_identity_provider_register_request import SsoIdentityProviderRegisterRequest
+from .sso_identity_provider_register_request_login_placement import (
+    SsoIdentityProviderRegisterRequestLoginPlacement,
+)
 from .sso_identity_provider_register_request_login_visibility import (
     SsoIdentityProviderRegisterRequestLoginVisibility,
 )
@@ -399,12 +409,18 @@ from .sso_identity_provider_sso_identity_provider_state import (
     SsoIdentityProviderSsoIdentityProviderState,
 )
 from .sso_identity_provider_status import SsoIdentityProviderStatus
+from .sso_identity_provider_status_login_placement import (
+    SsoIdentityProviderStatusLoginPlacement,
+)
 from .sso_identity_provider_status_managed_by import SsoIdentityProviderStatusManagedBy
 from .sso_identity_provider_status_scope import SsoIdentityProviderStatusScope
 from .sso_identity_provider_status_secret_status import (
     SsoIdentityProviderStatusSecretStatus,
 )
 from .sso_identity_provider_update_request import SsoIdentityProviderUpdateRequest
+from .sso_identity_provider_update_request_login_placement import (
+    SsoIdentityProviderUpdateRequestLoginPlacement,
+)
 from .sso_identity_provider_update_request_login_visibility import (
     SsoIdentityProviderUpdateRequestLoginVisibility,
 )
@@ -595,6 +611,7 @@ __all__ = (
     "DiagnosticsReconciliationS3VsDynamo",
     "DiagnosticsReconciliationStatusCounts",
     "DiagnosticsReconciliationVerdict",
+    "DiscoverSsoProviderPostResponse200",
     "ErrorEnvelope",
     "ErrorEnvelopeError",
     "ErrorEnvelopeErrorDetailsType0",
@@ -684,8 +701,11 @@ __all__ = (
     "RoleUpsertPostResponse201",
     "RotateSsoIdentityProviderSecretPostResponse200",
     "SeatsGetGetResponse200",
+    "SsoDiscoveryRequest",
+    "SsoDiscoveryResponse",
     "SsoIdentityProvider",
     "SsoIdentityProviderAdoptRequest",
+    "SsoIdentityProviderAdoptRequestLoginPlacement",
     "SsoIdentityProviderAdoptRequestLoginVisibility",
     "SsoIdentityProviderAdoptRequestScope",
     "SsoIdentityProviderAdoptionReport",
@@ -693,19 +713,23 @@ __all__ = (
     "SsoIdentityProviderCheckResult",
     "SsoIdentityProviderCheckResultStepsItem",
     "SsoIdentityProviderCheckResultStepsItemName",
+    "SsoIdentityProviderLoginPlacement",
     "SsoIdentityProviderLoginVisibility",
     "SsoIdentityProviderManagedBy",
     "SsoIdentityProviderRegisterRequest",
+    "SsoIdentityProviderRegisterRequestLoginPlacement",
     "SsoIdentityProviderRegisterRequestLoginVisibility",
     "SsoIdentityProviderRegisterRequestScope",
     "SsoIdentityProviderScope",
     "SsoIdentityProviderSecretRotateRequest",
     "SsoIdentityProviderSsoIdentityProviderState",
     "SsoIdentityProviderStatus",
+    "SsoIdentityProviderStatusLoginPlacement",
     "SsoIdentityProviderStatusManagedBy",
     "SsoIdentityProviderStatusScope",
     "SsoIdentityProviderStatusSecretStatus",
     "SsoIdentityProviderUpdateRequest",
+    "SsoIdentityProviderUpdateRequestLoginPlacement",
     "SsoIdentityProviderUpdateRequestLoginVisibility",
     "SsoIdentityProviderUpdateRequestStatus",
     "SsoUnregisteredIdentityProvider",

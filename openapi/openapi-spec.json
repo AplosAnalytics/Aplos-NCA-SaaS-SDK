@@ -6,6 +6,107 @@
     "description": "Aplos NCA SaaS Platform API"
   },
   "paths": {
+    "/v3/app/configuration": {
+      "get": {
+        "operationId": "appConfigurationsGet",
+        "x-display-name": "Get App Configuration",
+        "summary": "Application Core: Application Settings Configuration Settings API",
+        "tags": [
+          "app-settings"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "parameter_store": "read",
+            "path": "/aplos-nca-saas/{{DEPLOYMENT_NAMESPACE}}/cognito/*"
+          },
+          {
+            "parameter_store": "read",
+            "path": "/aplos-nca-saas-ui/{{DEPLOYMENT_NAMESPACE}}/cloudwatch/rum/*"
+          },
+          {
+            "parameter_store": "read",
+            "path": "/aplos-nca-saas/{{DEPLOYMENT_NAMESPACE}}/auth/login-mode"
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/v3/app/sso/discover": {
+      "post": {
+        "operationId": "discoverSsoProviderPost",
+        "x-display-name": "Discover SSO Identity Provider",
+        "summary": "SSO: Find the identity provider for an email domain on the login page (public, NE-2069)",
+        "tags": [
+          "app-settings"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SsoDiscoveryRequest"
+              }
+            }
+          }
+        },
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/SsoDiscoveryResponse"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/v3/tenants/{tenant-id}/audit-config/status": {
       "get": {
         "operationId": "auditConfigStatusGet",
@@ -3592,6 +3693,10 @@
             "table": "{{DYNAMODB_APP_TABLE_NAME}}"
           },
           {
+            "dynamodb": "delete",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
             "name": "Cognito",
             "description": "Manage SSO identity providers and the web client provider list (NE-1991)",
             "sid": "SsoIdpCognitoUpdate",
@@ -3943,6 +4048,10 @@
           },
           {
             "dynamodb": "write",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "dynamodb": "delete",
             "table": "{{DYNAMODB_APP_TABLE_NAME}}"
           },
           {
@@ -11733,6 +11842,29 @@
           "id"
         ]
       },
+      "SsoDiscoveryRequest": {
+        "type": "object",
+        "description": "Email typed on the login page (NE-2069). Used only to read its domain; never stored or logged.",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      },
+      "SsoDiscoveryResponse": {
+        "type": "object",
+        "description": "Provider to sign in with, or null. Every miss (unknown domain, shared mail domain, disabled provider) returns null with the same status (NE-2069).",
+        "properties": {
+          "providerName": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "SsoIdentityProvider": {
         "type": "object",
         "description": "An SSO identity provider (NE-1991). Returned by the /v3/tenants/{tenant-id}/sso/identity-providers routes. The client secret is write-only and never returned. Fields are camelCase.",
@@ -11774,7 +11906,24 @@
             "enum": [
               "listed",
               "hidden"
-            ]
+            ],
+            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
+          },
+          "loginPlacement": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form",
+              "none"
+            ],
+            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+          },
+          "emailDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069."
           },
           "secretSetUtcTs": {
             "type": "number",
@@ -11852,7 +12001,16 @@
               "listed",
               "hidden"
             ],
-            "default": "listed"
+            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
+          },
+          "loginPlacement": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form",
+              "none"
+            ],
+            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default: what the record already implies, else home."
           },
           "secretPath": {
             "type": "string",
@@ -11987,7 +12145,24 @@
             "enum": [
               "listed",
               "hidden"
-            ]
+            ],
+            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
+          },
+          "loginPlacement": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form",
+              "none"
+            ],
+            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default none."
+          },
+          "emailDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069."
           },
           "autoProvision": {
             "type": "boolean"
@@ -12068,6 +12243,22 @@
             "type": "boolean",
             "description": "true: signs in only the owning tenant's users. false: each user signs in to their own tenant."
           },
+          "loginPlacement": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form",
+              "none"
+            ],
+            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+          },
+          "emailDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069."
+          },
           "secretStatus": {
             "type": "string",
             "enum": [
@@ -12111,7 +12302,24 @@
             "enum": [
               "listed",
               "hidden"
-            ]
+            ],
+            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
+          },
+          "loginPlacement": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form",
+              "none"
+            ],
+            "description": "Login page that shows this provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+          },
+          "emailDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069. Send the full list; [] removes all."
           },
           "autoProvision": {
             "type": "boolean"

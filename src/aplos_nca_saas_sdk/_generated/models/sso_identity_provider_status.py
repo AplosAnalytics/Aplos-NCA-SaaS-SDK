@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.sso_identity_provider_status_login_placement import (
+    SsoIdentityProviderStatusLoginPlacement,
+)
 from ..models.sso_identity_provider_status_managed_by import (
     SsoIdentityProviderStatusManagedBy,
 )
@@ -34,6 +37,10 @@ class SsoIdentityProviderStatus:
         scope (SsoIdentityProviderStatusScope | Unset):
         tenant_locked (bool | Unset): true: signs in only the owning tenant's users. false: each user signs in to their
             own tenant.
+        login_placement (SsoIdentityProviderStatusLoginPlacement | Unset): Login page that shows this provider's button:
+            home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
+        email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
+            per deployment. Only platform administrators can set them. NE-2069.
         days_until_expiry (int | None | Unset):
         secret_expires_utc_ts (float | None | Unset):
     """
@@ -46,6 +53,8 @@ class SsoIdentityProviderStatus:
     managed_by: SsoIdentityProviderStatusManagedBy | Unset = UNSET
     scope: SsoIdentityProviderStatusScope | Unset = UNSET
     tenant_locked: bool | Unset = UNSET
+    login_placement: SsoIdentityProviderStatusLoginPlacement | Unset = UNSET
+    email_domains: list[str] | Unset = UNSET
     days_until_expiry: int | None | Unset = UNSET
     secret_expires_utc_ts: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -70,6 +79,14 @@ class SsoIdentityProviderStatus:
             scope = self.scope.value
 
         tenant_locked = self.tenant_locked
+
+        login_placement: str | Unset = UNSET
+        if not isinstance(self.login_placement, Unset):
+            login_placement = self.login_placement.value
+
+        email_domains: list[str] | Unset = UNSET
+        if not isinstance(self.email_domains, Unset):
+            email_domains = self.email_domains
 
         days_until_expiry: int | None | Unset
         if isinstance(self.days_until_expiry, Unset):
@@ -103,6 +120,10 @@ class SsoIdentityProviderStatus:
             field_dict["scope"] = scope
         if tenant_locked is not UNSET:
             field_dict["tenantLocked"] = tenant_locked
+        if login_placement is not UNSET:
+            field_dict["loginPlacement"] = login_placement
+        if email_domains is not UNSET:
+            field_dict["emailDomains"] = email_domains
         if days_until_expiry is not UNSET:
             field_dict["daysUntilExpiry"] = days_until_expiry
         if secret_expires_utc_ts is not UNSET:
@@ -139,6 +160,15 @@ class SsoIdentityProviderStatus:
 
         tenant_locked = d.pop("tenantLocked", UNSET)
 
+        _login_placement = d.pop("loginPlacement", UNSET)
+        login_placement: SsoIdentityProviderStatusLoginPlacement | Unset
+        if isinstance(_login_placement, Unset):
+            login_placement = UNSET
+        else:
+            login_placement = SsoIdentityProviderStatusLoginPlacement(_login_placement)
+
+        email_domains = cast(list[str], d.pop("emailDomains", UNSET))
+
         def _parse_days_until_expiry(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -168,6 +198,8 @@ class SsoIdentityProviderStatus:
             managed_by=managed_by,
             scope=scope,
             tenant_locked=tenant_locked,
+            login_placement=login_placement,
+            email_domains=email_domains,
             days_until_expiry=days_until_expiry,
             secret_expires_utc_ts=secret_expires_utc_ts,
         )

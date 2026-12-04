@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.sso_identity_provider_register_request_login_placement import (
+    SsoIdentityProviderRegisterRequestLoginPlacement,
+)
 from ..models.sso_identity_provider_register_request_login_visibility import (
     SsoIdentityProviderRegisterRequestLoginVisibility,
 )
@@ -29,7 +32,13 @@ class SsoIdentityProviderRegisterRequest:
             client_secret (str): Azure client secret value. Never returned.
             secret_expires_utc_ts (float): Secret expiry in Unix seconds; must be in the future.
             display_name (str):
-            login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset):
+            login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset): Deprecated: use loginPlacement
+                (listed = home, hidden = none). Do not send both.
+            login_placement (SsoIdentityProviderRegisterRequestLoginPlacement | Unset): Login page that shows this
+                provider's button: home (/), form (/form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
+                Default none.
+            email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
+                per deployment. Only platform administrators can set them. NE-2069.
             auto_provision (bool | Unset):
             default_roles (list[str] | Unset):
             scope (SsoIdentityProviderRegisterRequestScope | Unset): platform requires a platform administrator.
@@ -41,6 +50,8 @@ class SsoIdentityProviderRegisterRequest:
     secret_expires_utc_ts: float
     display_name: str
     login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset = UNSET
+    login_placement: SsoIdentityProviderRegisterRequestLoginPlacement | Unset = UNSET
+    email_domains: list[str] | Unset = UNSET
     auto_provision: bool | Unset = UNSET
     default_roles: list[str] | Unset = UNSET
     scope: SsoIdentityProviderRegisterRequestScope | Unset = UNSET
@@ -60,6 +71,14 @@ class SsoIdentityProviderRegisterRequest:
         login_visibility: str | Unset = UNSET
         if not isinstance(self.login_visibility, Unset):
             login_visibility = self.login_visibility.value
+
+        login_placement: str | Unset = UNSET
+        if not isinstance(self.login_placement, Unset):
+            login_placement = self.login_placement.value
+
+        email_domains: list[str] | Unset = UNSET
+        if not isinstance(self.email_domains, Unset):
+            email_domains = self.email_domains
 
         auto_provision = self.auto_provision
 
@@ -84,6 +103,10 @@ class SsoIdentityProviderRegisterRequest:
         )
         if login_visibility is not UNSET:
             field_dict["loginVisibility"] = login_visibility
+        if login_placement is not UNSET:
+            field_dict["loginPlacement"] = login_placement
+        if email_domains is not UNSET:
+            field_dict["emailDomains"] = email_domains
         if auto_provision is not UNSET:
             field_dict["autoProvision"] = auto_provision
         if default_roles is not UNSET:
@@ -115,6 +138,17 @@ class SsoIdentityProviderRegisterRequest:
                 _login_visibility
             )
 
+        _login_placement = d.pop("loginPlacement", UNSET)
+        login_placement: SsoIdentityProviderRegisterRequestLoginPlacement | Unset
+        if isinstance(_login_placement, Unset):
+            login_placement = UNSET
+        else:
+            login_placement = SsoIdentityProviderRegisterRequestLoginPlacement(
+                _login_placement
+            )
+
+        email_domains = cast(list[str], d.pop("emailDomains", UNSET))
+
         auto_provision = d.pop("autoProvision", UNSET)
 
         default_roles = cast(list[str], d.pop("defaultRoles", UNSET))
@@ -133,6 +167,8 @@ class SsoIdentityProviderRegisterRequest:
             secret_expires_utc_ts=secret_expires_utc_ts,
             display_name=display_name,
             login_visibility=login_visibility,
+            login_placement=login_placement,
+            email_domains=email_domains,
             auto_provision=auto_provision,
             default_roles=default_roles,
             scope=scope,

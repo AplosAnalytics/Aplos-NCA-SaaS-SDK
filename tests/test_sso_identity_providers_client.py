@@ -264,3 +264,32 @@ def test_error_does_not_echo_request_secret():
         _client(recorder).sso_identity_providers.register(_register_body())
     assert SECRET not in str(exc_info.value)
     assert SECRET not in repr(exc_info.value.details)
+
+
+def test_discover_provider_posts_the_email_and_returns_the_name():
+    recorder = _Recorder(200, _envelope({"providerName": "AzureAD-contoso"}))
+    name = _client(recorder).sso_identity_providers.discover_provider(
+        "jane@contoso.com"
+    )
+
+    assert recorder.last.method == "POST"
+    assert str(recorder.last.url) == f"https://{HOST}/v3/app/sso/discover"
+    assert recorder.last_json() == {"email": "jane@contoso.com"}
+    assert name == "AzureAD-contoso"
+
+
+def test_discover_provider_miss_returns_none():
+    recorder = _Recorder(200, _envelope({"providerName": None}))
+    assert (
+        _client(recorder).sso_identity_providers.discover_provider("jane@unknown.com")
+        is None
+    )
+
+
+def test_discover_provider_bad_email_raises():
+    recorder = _Recorder(
+        400, _error("VALIDATION_ERROR", "A valid email address is required.", 400)
+    )
+    with pytest.raises(AplosApiError) as raised:
+        _client(recorder).sso_identity_providers.discover_provider("not-an-email")
+    assert raised.value.status_code == 400

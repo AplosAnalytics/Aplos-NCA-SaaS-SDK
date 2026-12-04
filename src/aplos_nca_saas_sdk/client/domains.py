@@ -38,6 +38,7 @@ from aplos_nca_saas_sdk._generated.api.workflow import (
     workflow_get_root_get,
     workflow_get_status_get,
 )
+from aplos_nca_saas_sdk._generated.api.app_settings import discover_sso_provider_post
 from aplos_nca_saas_sdk._generated.api.sso_identity_providers import (
     check_sso_identity_provider_post,
     delete_sso_identity_provider_delete,
@@ -50,6 +51,9 @@ from aplos_nca_saas_sdk._generated.api.sso_identity_providers import (
 )
 from aplos_nca_saas_sdk._generated.models.check_sso_identity_provider_post_body import (
     CheckSsoIdentityProviderPostBody,
+)
+from aplos_nca_saas_sdk._generated.models.sso_discovery_request import (
+    SsoDiscoveryRequest,
 )
 from aplos_nca_saas_sdk._generated.models.sso_identity_provider_register_request import (
     SsoIdentityProviderRegisterRequest,
@@ -326,3 +330,18 @@ class SsoIdentityProvidersClient(_DomainClient):
         return self._call(
             get_sso_status_get.sync, tenant_id=tenant_id or self._tenant_id
         )
+
+    def discover_provider(self, email: str) -> Optional[str]:
+        """The provider the login page would use for ``email``, or ``None`` (NE-2069).
+
+        Calls the public ``POST /v3/app/sso/discover`` route, which matches the
+        email's domain against the providers' email domains. Every kind of miss
+        returns ``None``; a malformed email raises ``AplosApiError`` (400).
+        """
+        data = self._call(
+            discover_sso_provider_post.sync, body=SsoDiscoveryRequest(email=email)
+        )
+        provider_name = getattr(data, "provider_name", None)
+        if provider_name is None and isinstance(data, dict):
+            provider_name = data.get("providerName")
+        return provider_name or None
