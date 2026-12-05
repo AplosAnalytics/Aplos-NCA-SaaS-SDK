@@ -101,8 +101,9 @@ def sync_detailed(
     Args:
         tenant_id (str):
         body (SsoIdentityProviderRegisterRequest): Register an Azure AD identity provider. It is
-            created disabled; enable it with PATCH after testing. Provider name, issuer and scopes are
-            set by the server.
+            created disabled; enable it with PATCH after testing. Issuer and scopes are set by the
+            server. The provider name is generated from displayName unless a platform administrator
+            sends providerName.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,8 +136,9 @@ def sync(
     Args:
         tenant_id (str):
         body (SsoIdentityProviderRegisterRequest): Register an Azure AD identity provider. It is
-            created disabled; enable it with PATCH after testing. Provider name, issuer and scopes are
-            set by the server.
+            created disabled; enable it with PATCH after testing. Issuer and scopes are set by the
+            server. The provider name is generated from displayName unless a platform administrator
+            sends providerName.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -164,8 +166,9 @@ async def asyncio_detailed(
     Args:
         tenant_id (str):
         body (SsoIdentityProviderRegisterRequest): Register an Azure AD identity provider. It is
-            created disabled; enable it with PATCH after testing. Provider name, issuer and scopes are
-            set by the server.
+            created disabled; enable it with PATCH after testing. Issuer and scopes are set by the
+            server. The provider name is generated from displayName unless a platform administrator
+            sends providerName.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,8 +199,9 @@ async def asyncio(
     Args:
         tenant_id (str):
         body (SsoIdentityProviderRegisterRequest): Register an Azure AD identity provider. It is
-            created disabled; enable it with PATCH after testing. Provider name, issuer and scopes are
-            set by the server.
+            created disabled; enable it with PATCH after testing. Issuer and scopes are set by the
+            server. The provider name is generated from displayName unless a platform administrator
+            sends providerName.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

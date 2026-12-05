@@ -23,8 +23,9 @@ T = TypeVar("T", bound="SsoIdentityProviderRegisterRequest")
 
 @_attrs_define
 class SsoIdentityProviderRegisterRequest:
-    """Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Provider name,
-    issuer and scopes are set by the server.
+    """Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and
+    scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends
+    providerName.
 
         Attributes:
             azure_tenant_id (str): Azure directory (tenant) GUID.
@@ -32,6 +33,9 @@ class SsoIdentityProviderRegisterRequest:
             client_secret (str): Azure client secret value. Never returned.
             secret_expires_utc_ts (float): Secret expiry in Unix seconds; must be in the future.
             display_name (str):
+            provider_name (str | Unset): Optional, platform administrators only (403 otherwise). Permanent: it appears in
+                the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case).
+                Generated from displayName when omitted.
             login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset): Deprecated: use loginPlacement
                 (listed = home, hidden = none). Do not send both.
             login_placement (SsoIdentityProviderRegisterRequestLoginPlacement | Unset): Login page that shows this
@@ -49,6 +53,7 @@ class SsoIdentityProviderRegisterRequest:
     client_secret: str
     secret_expires_utc_ts: float
     display_name: str
+    provider_name: str | Unset = UNSET
     login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset = UNSET
     login_placement: SsoIdentityProviderRegisterRequestLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
@@ -67,6 +72,8 @@ class SsoIdentityProviderRegisterRequest:
         secret_expires_utc_ts = self.secret_expires_utc_ts
 
         display_name = self.display_name
+
+        provider_name = self.provider_name
 
         login_visibility: str | Unset = UNSET
         if not isinstance(self.login_visibility, Unset):
@@ -101,6 +108,8 @@ class SsoIdentityProviderRegisterRequest:
                 "displayName": display_name,
             }
         )
+        if provider_name is not UNSET:
+            field_dict["providerName"] = provider_name
         if login_visibility is not UNSET:
             field_dict["loginVisibility"] = login_visibility
         if login_placement is not UNSET:
@@ -128,6 +137,8 @@ class SsoIdentityProviderRegisterRequest:
         secret_expires_utc_ts = d.pop("secretExpiresUtcTs")
 
         display_name = d.pop("displayName")
+
+        provider_name = d.pop("providerName", UNSET)
 
         _login_visibility = d.pop("loginVisibility", UNSET)
         login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset
@@ -166,6 +177,7 @@ class SsoIdentityProviderRegisterRequest:
             client_secret=client_secret,
             secret_expires_utc_ts=secret_expires_utc_ts,
             display_name=display_name,
+            provider_name=provider_name,
             login_visibility=login_visibility,
             login_placement=login_placement,
             email_domains=email_domains,

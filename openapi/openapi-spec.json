@@ -12120,7 +12120,7 @@
       },
       "SsoIdentityProviderRegisterRequest": {
         "type": "object",
-        "description": "Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Provider name, issuer and scopes are set by the server.",
+        "description": "Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends providerName.",
         "properties": {
           "azureTenantId": {
             "type": "string",
@@ -12141,6 +12141,12 @@
           "displayName": {
             "type": "string",
             "maxLength": 64
+          },
+          "providerName": {
+            "type": "string",
+            "pattern": "^AzureAD-[A-Za-z0-9](?:[A-Za-z0-9-]{0,22}[A-Za-z0-9])?$",
+            "maxLength": 32,
+            "description": "Optional, platform administrators only (403 otherwise). Permanent: it appears in the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case). Generated from displayName when omitted."
           },
           "loginVisibility": {
             "type": "string",
