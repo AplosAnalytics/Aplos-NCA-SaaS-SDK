@@ -35,8 +35,10 @@ class SsoIdentityProviderUpdateRequest:
             NE-2069.
         email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
             per deployment. Only platform administrators can set them. NE-2069. Send the full list; [] removes all.
-        auto_provision (bool | Unset):
-        default_roles (list[str] | Unset):
+        auto_provision (bool | Unset): Retired (NE-1991): SSO never creates users; add each user, with their roles,
+            under Users. Only false is accepted; true returns 400.
+        default_roles (list[str] | Unset): Retired (NE-1991): SSO never creates users; add each user, with their roles,
+            under Users. Only an empty list is accepted; anything else returns 400.
         status (SsoIdentityProviderUpdateRequestStatus | Unset): enabled adds the provider to the login app client;
             disabled removes it.
     """

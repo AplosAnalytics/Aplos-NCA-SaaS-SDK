@@ -11952,15 +11952,6 @@
             ],
             "description": "iac: created by the deployment; secret and client id are changed through the deployment."
           },
-          "autoProvision": {
-            "type": "boolean"
-          },
-          "defaultRoles": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "createdBy": {
             "type": "string"
           },
@@ -12174,13 +12165,21 @@
             "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069."
           },
           "autoProvision": {
-            "type": "boolean"
+            "type": "boolean",
+            "enum": [
+              false
+            ],
+            "deprecated": true,
+            "description": "Retired (NE-1991): SSO never creates users; add each user, with their roles, under Users. Only false is accepted; true returns 400."
           },
           "defaultRoles": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "maxItems": 0,
+            "deprecated": true,
+            "description": "Retired (NE-1991): SSO never creates users; add each user, with their roles, under Users. Only an empty list is accepted; anything else returns 400."
           },
           "scope": {
             "type": "string",
@@ -12333,13 +12332,21 @@
             "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069. Send the full list; [] removes all."
           },
           "autoProvision": {
-            "type": "boolean"
+            "type": "boolean",
+            "enum": [
+              false
+            ],
+            "deprecated": true,
+            "description": "Retired (NE-1991): SSO never creates users; add each user, with their roles, under Users. Only false is accepted; true returns 400."
           },
           "defaultRoles": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "maxItems": 0,
+            "deprecated": true,
+            "description": "Retired (NE-1991): SSO never creates users; add each user, with their roles, under Users. Only an empty list is accepted; anything else returns 400."
           },
           "status": {
             "type": "string",

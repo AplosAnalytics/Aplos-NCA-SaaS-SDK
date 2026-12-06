@@ -49,8 +49,6 @@ class SsoIdentityProvider:
             secret_expires_utc_ts (float | Unset): When the current secret expires (Unix seconds).
             managed_by (SsoIdentityProviderManagedBy | Unset): iac: created by the deployment; secret and client id are
                 changed through the deployment.
-            auto_provision (bool | Unset):
-            default_roles (list[str] | Unset):
             created_by (str | Unset):
             updated_by (str | Unset):
     """
@@ -69,8 +67,6 @@ class SsoIdentityProvider:
     secret_set_utc_ts: float | Unset = UNSET
     secret_expires_utc_ts: float | Unset = UNSET
     managed_by: SsoIdentityProviderManagedBy | Unset = UNSET
-    auto_provision: bool | Unset = UNSET
-    default_roles: list[str] | Unset = UNSET
     created_by: str | Unset = UNSET
     updated_by: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -114,12 +110,6 @@ class SsoIdentityProvider:
         if not isinstance(self.managed_by, Unset):
             managed_by = self.managed_by.value
 
-        auto_provision = self.auto_provision
-
-        default_roles: list[str] | Unset = UNSET
-        if not isinstance(self.default_roles, Unset):
-            default_roles = self.default_roles
-
         created_by = self.created_by
 
         updated_by = self.updated_by
@@ -155,10 +145,6 @@ class SsoIdentityProvider:
             field_dict["secretExpiresUtcTs"] = secret_expires_utc_ts
         if managed_by is not UNSET:
             field_dict["managedBy"] = managed_by
-        if auto_provision is not UNSET:
-            field_dict["autoProvision"] = auto_provision
-        if default_roles is not UNSET:
-            field_dict["defaultRoles"] = default_roles
         if created_by is not UNSET:
             field_dict["createdBy"] = created_by
         if updated_by is not UNSET:
@@ -217,10 +203,6 @@ class SsoIdentityProvider:
         else:
             managed_by = SsoIdentityProviderManagedBy(_managed_by)
 
-        auto_provision = d.pop("autoProvision", UNSET)
-
-        default_roles = cast(list[str], d.pop("defaultRoles", UNSET))
-
         created_by = d.pop("createdBy", UNSET)
 
         updated_by = d.pop("updatedBy", UNSET)
@@ -240,8 +222,6 @@ class SsoIdentityProvider:
             secret_set_utc_ts=secret_set_utc_ts,
             secret_expires_utc_ts=secret_expires_utc_ts,
             managed_by=managed_by,
-            auto_provision=auto_provision,
-            default_roles=default_roles,
             created_by=created_by,
             updated_by=updated_by,
         )
