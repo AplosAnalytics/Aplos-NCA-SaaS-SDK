@@ -28,6 +28,8 @@ class SsoIdentityProviderUpdateRequest:
     Attributes:
         display_name (str | Unset):
         client_id (str | Unset): Not allowed for managedBy=iac.
+        secret_expires_utc_ts (float | Unset): Record a corrected secret expiry (Unix seconds, in the future) without
+            changing the secret. Allowed for deployment-managed providers too. To replace the secret, use rotate-secret.
         login_visibility (SsoIdentityProviderUpdateRequestLoginVisibility | Unset): Deprecated: use loginPlacement
             (listed = home, hidden = none). Do not send both.
         login_placement (SsoIdentityProviderUpdateRequestLoginPlacement | Unset): Login page that shows this provider's
@@ -45,6 +47,7 @@ class SsoIdentityProviderUpdateRequest:
 
     display_name: str | Unset = UNSET
     client_id: str | Unset = UNSET
+    secret_expires_utc_ts: float | Unset = UNSET
     login_visibility: SsoIdentityProviderUpdateRequestLoginVisibility | Unset = UNSET
     login_placement: SsoIdentityProviderUpdateRequestLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
@@ -57,6 +60,8 @@ class SsoIdentityProviderUpdateRequest:
         display_name = self.display_name
 
         client_id = self.client_id
+
+        secret_expires_utc_ts = self.secret_expires_utc_ts
 
         login_visibility: str | Unset = UNSET
         if not isinstance(self.login_visibility, Unset):
@@ -87,6 +92,8 @@ class SsoIdentityProviderUpdateRequest:
             field_dict["displayName"] = display_name
         if client_id is not UNSET:
             field_dict["clientId"] = client_id
+        if secret_expires_utc_ts is not UNSET:
+            field_dict["secretExpiresUtcTs"] = secret_expires_utc_ts
         if login_visibility is not UNSET:
             field_dict["loginVisibility"] = login_visibility
         if login_placement is not UNSET:
@@ -108,6 +115,8 @@ class SsoIdentityProviderUpdateRequest:
         display_name = d.pop("displayName", UNSET)
 
         client_id = d.pop("clientId", UNSET)
+
+        secret_expires_utc_ts = d.pop("secretExpiresUtcTs", UNSET)
 
         _login_visibility = d.pop("loginVisibility", UNSET)
         login_visibility: SsoIdentityProviderUpdateRequestLoginVisibility | Unset
@@ -143,6 +152,7 @@ class SsoIdentityProviderUpdateRequest:
         sso_identity_provider_update_request = cls(
             display_name=display_name,
             client_id=client_id,
+            secret_expires_utc_ts=secret_expires_utc_ts,
             login_visibility=login_visibility,
             login_placement=login_placement,
             email_domains=email_domains,

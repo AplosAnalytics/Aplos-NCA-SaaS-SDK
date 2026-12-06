@@ -12306,6 +12306,10 @@
             "type": "string",
             "description": "Not allowed for managedBy=iac."
           },
+          "secretExpiresUtcTs": {
+            "type": "number",
+            "description": "Record a corrected secret expiry (Unix seconds, in the future) without changing the secret. Allowed for deployment-managed providers too. To replace the secret, use rotate-secret."
+          },
           "loginVisibility": {
             "type": "string",
             "enum": [
