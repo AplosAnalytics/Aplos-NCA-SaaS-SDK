@@ -278,6 +278,24 @@ def test_discover_provider_posts_the_email_and_returns_the_name():
     assert name == "AzureAD-contoso"
 
 
+def test_discover_provider_sends_the_page_when_given():
+    recorder = _Recorder(200, _envelope({"providerName": None}))
+    name = _client(recorder).sso_identity_providers.discover_provider(
+        "eric@aplosanalytics.com", page="home"
+    )
+
+    assert recorder.last_json() == {"email": "eric@aplosanalytics.com", "page": "home"}
+    assert name is None
+
+
+def test_discover_provider_rejects_an_unknown_page_before_calling():
+    recorder = _Recorder(200, _envelope({"providerName": None}))
+    with pytest.raises(ValueError):
+        _client(recorder).sso_identity_providers.discover_provider(
+            "eric@aplosanalytics.com", page="admin"
+        )
+
+
 def test_discover_provider_miss_returns_none():
     recorder = _Recorder(200, _envelope({"providerName": None}))
     assert (

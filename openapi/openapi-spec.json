@@ -11852,6 +11852,14 @@
           "email": {
             "type": "string",
             "format": "email"
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form"
+            ],
+            "description": "The login page asking (home = /, form = /form). Only a provider usable from that page is returned: one pinned to it (or to both pages), or one set to none. Omitted by older UIs, in which case any placement matches. Any other value is 400."
           }
         }
       },

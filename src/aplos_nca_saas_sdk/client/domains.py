@@ -55,6 +55,9 @@ from aplos_nca_saas_sdk._generated.models.check_sso_identity_provider_post_body 
 from aplos_nca_saas_sdk._generated.models.sso_discovery_request import (
     SsoDiscoveryRequest,
 )
+from aplos_nca_saas_sdk._generated.models.sso_discovery_request_page import (
+    SsoDiscoveryRequestPage,
+)
 from aplos_nca_saas_sdk._generated.models.sso_identity_provider_register_request import (
     SsoIdentityProviderRegisterRequest,
 )
@@ -331,16 +334,22 @@ class SsoIdentityProvidersClient(_DomainClient):
             get_sso_status_get.sync, tenant_id=tenant_id or self._tenant_id
         )
 
-    def discover_provider(self, email: str) -> Optional[str]:
+    def discover_provider(
+        self, email: str, page: Optional[str] = None
+    ) -> Optional[str]:
         """The provider the login page would use for ``email``, or ``None`` (NE-2069).
 
         Calls the public ``POST /v3/app/sso/discover`` route, which matches the
-        email's domain against the providers' email domains. Every kind of miss
-        returns ``None``; a malformed email raises ``AplosApiError`` (400).
+        email's domain against the providers' email domains. ``page`` (``"home"``
+        or ``"form"``) asks as that login page does: only a provider usable from
+        it is returned. Without ``page`` any placement matches. Every kind of miss
+        returns ``None``; a malformed email raises ``AplosApiError`` (400) and an
+        unknown ``page`` raises ``ValueError`` before any call is made.
         """
-        data = self._call(
-            discover_sso_provider_post.sync, body=SsoDiscoveryRequest(email=email)
-        )
+        body = SsoDiscoveryRequest(email=email)
+        if page is not None:
+            body = SsoDiscoveryRequest(email=email, page=SsoDiscoveryRequestPage(page))
+        data = self._call(discover_sso_provider_post.sync, body=body)
         provider_name = getattr(data, "provider_name", None)
         if provider_name is None and isinstance(data, dict):
             provider_name = data.get("providerName")

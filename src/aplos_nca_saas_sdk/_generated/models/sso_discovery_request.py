@@ -7,6 +7,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.sso_discovery_request_page import SsoDiscoveryRequestPage
+from ..types import UNSET, Unset
+
 T = TypeVar("T", bound="SsoDiscoveryRequest")
 
 
@@ -16,13 +19,21 @@ class SsoDiscoveryRequest:
 
     Attributes:
         email (str):
+        page (SsoDiscoveryRequestPage | Unset): The login page asking (home = /, form = /form). Only a provider usable
+            from that page is returned: one pinned to it (or to both pages), or one set to none. Omitted by older UIs, in
+            which case any placement matches. Any other value is 400.
     """
 
     email: str
+    page: SsoDiscoveryRequestPage | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         email = self.email
+
+        page: str | Unset = UNSET
+        if not isinstance(self.page, Unset):
+            page = self.page.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -31,6 +42,8 @@ class SsoDiscoveryRequest:
                 "email": email,
             }
         )
+        if page is not UNSET:
+            field_dict["page"] = page
 
         return field_dict
 
@@ -39,8 +52,16 @@ class SsoDiscoveryRequest:
         d = dict(src_dict)
         email = d.pop("email")
 
+        _page = d.pop("page", UNSET)
+        page: SsoDiscoveryRequestPage | Unset
+        if isinstance(_page, Unset):
+            page = UNSET
+        else:
+            page = SsoDiscoveryRequestPage(_page)
+
         sso_discovery_request = cls(
             email=email,
+            page=page,
         )
 
         sso_discovery_request.additional_properties = d

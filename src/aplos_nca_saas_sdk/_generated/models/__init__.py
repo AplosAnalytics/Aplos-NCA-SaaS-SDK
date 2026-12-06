@@ -365,6 +365,7 @@ from .rotate_sso_identity_provider_secret_post_response_200 import (
 )
 from .seats_get_get_response_200 import SeatsGetGetResponse200
 from .sso_discovery_request import SsoDiscoveryRequest
+from .sso_discovery_request_page import SsoDiscoveryRequestPage
 from .sso_discovery_response import SsoDiscoveryResponse
 from .sso_identity_provider import SsoIdentityProvider
 from .sso_identity_provider_adopt_request import SsoIdentityProviderAdoptRequest
@@ -702,6 +703,7 @@ __all__ = (
     "RotateSsoIdentityProviderSecretPostResponse200",
     "SeatsGetGetResponse200",
     "SsoDiscoveryRequest",
+    "SsoDiscoveryRequestPage",
     "SsoDiscoveryResponse",
     "SsoIdentityProvider",
     "SsoIdentityProviderAdoptRequest",
