@@ -26,9 +26,13 @@ class LoginMode:
             source (LoginModeSource): parameter when an administrator has set the mode; legacy when the deployment's
                 original environment settings still apply.
             parameter_configured (bool): True when the deployment has a Parameter Store location for the mode.
-            sso_configured (bool): True when an SSO provider is configured, which is required before sso mode can be set.
+            sso_configured (bool): True when users can sign in with SSO from the home page (/): the Cognito domain and
+                redirect are set and the home page offers an enabled provider (button) or the email box. Counts SSO_PROVIDERS
+                and the identity provider registry (NE-2077). Required before sso mode can be set (400 SSO_NOT_CONFIGURED
+                otherwise).
             error (None | str | Unset): Set when a stored value could not be used and the legacy setting was applied
-                instead.
+                instead, or registry_unavailable when the identity provider registry could not be read (ssoConfigured then
+                counts only SSO_PROVIDERS).
             previous_login_mode (str | Unset): PUT only: the mode in effect before this change.
             note (str | Unset): PUT only: a change takes effect within about 60 seconds.
     """
