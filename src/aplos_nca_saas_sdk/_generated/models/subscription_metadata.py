@@ -28,6 +28,8 @@ class SubscriptionMetadata:
             max_storage_bytes (int | Unset): Storage-bytes ceiling. Unlimited is indicated by the top-level
                 `unlimitedStorageBytes` boolean.
             download_authorized (bool | Unset):
+            sso_enabled (bool | Unset): SSO option (NE-2076): when true, tenant administrators may add SSO identity
+                providers. Platform administrators always may. Missing means off.
             restricted_grace_days (int | Unset):
             expired_grace_days (int | Unset):
             payment_grace_days (int | Unset):
@@ -39,6 +41,7 @@ class SubscriptionMetadata:
     max_seats: int | Unset = UNSET
     max_storage_bytes: int | Unset = UNSET
     download_authorized: bool | Unset = UNSET
+    sso_enabled: bool | Unset = UNSET
     restricted_grace_days: int | Unset = UNSET
     expired_grace_days: int | Unset = UNSET
     payment_grace_days: int | Unset = UNSET
@@ -56,6 +59,8 @@ class SubscriptionMetadata:
         max_storage_bytes = self.max_storage_bytes
 
         download_authorized = self.download_authorized
+
+        sso_enabled = self.sso_enabled
 
         restricted_grace_days = self.restricted_grace_days
 
@@ -78,6 +83,8 @@ class SubscriptionMetadata:
             field_dict["maxStorageBytes"] = max_storage_bytes
         if download_authorized is not UNSET:
             field_dict["downloadAuthorized"] = download_authorized
+        if sso_enabled is not UNSET:
+            field_dict["ssoEnabled"] = sso_enabled
         if restricted_grace_days is not UNSET:
             field_dict["restrictedGraceDays"] = restricted_grace_days
         if expired_grace_days is not UNSET:
@@ -102,6 +109,8 @@ class SubscriptionMetadata:
 
         download_authorized = d.pop("downloadAuthorized", UNSET)
 
+        sso_enabled = d.pop("ssoEnabled", UNSET)
+
         restricted_grace_days = d.pop("restrictedGraceDays", UNSET)
 
         expired_grace_days = d.pop("expiredGraceDays", UNSET)
@@ -115,6 +124,7 @@ class SubscriptionMetadata:
             max_seats=max_seats,
             max_storage_bytes=max_storage_bytes,
             download_authorized=download_authorized,
+            sso_enabled=sso_enabled,
             restricted_grace_days=restricted_grace_days,
             expired_grace_days=expired_grace_days,
             payment_grace_days=payment_grace_days,

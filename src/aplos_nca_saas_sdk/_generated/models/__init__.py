@@ -389,6 +389,7 @@ from .sso_identity_provider_check_result_steps_item import (
 from .sso_identity_provider_check_result_steps_item_name import (
     SsoIdentityProviderCheckResultStepsItemName,
 )
+from .sso_identity_provider_list_extras import SsoIdentityProviderListExtras
 from .sso_identity_provider_login_placement import SsoIdentityProviderLoginPlacement
 from .sso_identity_provider_login_visibility import SsoIdentityProviderLoginVisibility
 from .sso_identity_provider_managed_by import SsoIdentityProviderManagedBy
@@ -715,6 +716,7 @@ __all__ = (
     "SsoIdentityProviderCheckResult",
     "SsoIdentityProviderCheckResultStepsItem",
     "SsoIdentityProviderCheckResultStepsItemName",
+    "SsoIdentityProviderListExtras",
     "SsoIdentityProviderLoginPlacement",
     "SsoIdentityProviderLoginVisibility",
     "SsoIdentityProviderManagedBy",

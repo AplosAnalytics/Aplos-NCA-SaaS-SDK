@@ -25,7 +25,8 @@ T = TypeVar("T", bound="SsoIdentityProviderRegisterRequest")
 class SsoIdentityProviderRegisterRequest:
     """Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and
     scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends
-    providerName.
+    providerName. A tenant administrator gets 403 SSO_NOT_ENTITLED (checked before the body is validated) unless the
+    tenant's active subscription includes SSO (metadata.ssoEnabled); platform administrators are not limited.
 
         Attributes:
             azure_tenant_id (str): Azure directory (tenant) GUID.

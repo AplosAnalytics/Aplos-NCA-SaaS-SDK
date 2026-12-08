@@ -4010,6 +4010,9 @@
                                   }
                                 }
                               }
+                            },
+                            {
+                              "$ref": "#/components/schemas/SsoIdentityProviderListExtras"
                             }
                           ]
                         }
@@ -12117,9 +12120,23 @@
         ],
         "additionalProperties": true
       },
+      "SsoIdentityProviderListExtras": {
+        "type": "object",
+        "description": "Fields returned with the tenant's identity provider list (NE-2076).",
+        "properties": {
+          "ssoSetupAllowed": {
+            "type": "boolean",
+            "description": "Whether the caller may add an identity provider for this tenant. Always true for platform administrators. For tenant administrators it is true only when the tenant's active subscription includes SSO (metadata.ssoEnabled). Existing providers keep working either way. Absent from servers older than NE-2076."
+          },
+          "ssoSubscriptionIncluded": {
+            "type": "boolean",
+            "description": "Whether the tenant's active subscription includes SSO (metadata.ssoEnabled), whatever the caller's role. Lets a platform administrator see that a tenant lacks the option. Absent from servers older than NE-2076."
+          }
+        }
+      },
       "SsoIdentityProviderRegisterRequest": {
         "type": "object",
-        "description": "Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends providerName.",
+        "description": "Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends providerName. A tenant administrator gets 403 SSO_NOT_ENTITLED (checked before the body is validated) unless the tenant's active subscription includes SSO (metadata.ssoEnabled); platform administrators are not limited.",
         "properties": {
           "azureTenantId": {
             "type": "string",
@@ -12585,6 +12602,10 @@
               },
               "downloadAuthorized": {
                 "type": "boolean"
+              },
+              "ssoEnabled": {
+                "type": "boolean",
+                "description": "SSO option (NE-2076): when true, tenant administrators may add SSO identity providers. Platform administrators always may. Missing means off."
               },
               "restrictedGraceDays": {
                 "type": "integer"

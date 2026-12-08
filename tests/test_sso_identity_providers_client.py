@@ -108,6 +108,24 @@ def test_list_unwraps_identity_providers():
     assert payload.identity_providers[0].provider_name == "AzureAD-contoso"
 
 
+def test_list_reads_whether_setup_is_allowed():
+    """NE-2076: the list says whether the caller may add a provider."""
+    recorder = _Recorder(
+        200,
+        _envelope(
+            {
+                "identityProviders": [],
+                "count": 0,
+                "nextKey": None,
+                "ssoSetupAllowed": False,
+            }
+        ),
+    )
+    payload = _client(recorder).sso_identity_providers.list()
+
+    assert payload.sso_setup_allowed is False
+
+
 def test_get_uses_provider_name_and_explicit_tenant():
     recorder = _Recorder(200, _envelope(PROVIDER))
     provider = _client(recorder).sso_identity_providers.get(

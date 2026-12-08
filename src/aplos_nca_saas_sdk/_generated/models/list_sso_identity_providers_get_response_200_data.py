@@ -23,11 +23,20 @@ class ListSsoIdentityProvidersGetResponse200Data:
         count (int): Number of items in this page.
         next_key (None | str | Unset): Opaque base64 pagination token; pass as `start_key` on the next request. Null
             when no more pages remain.
+        sso_setup_allowed (bool | Unset): Whether the caller may add an identity provider for this tenant. Always true
+            for platform administrators. For tenant administrators it is true only when the tenant's active subscription
+            includes SSO (metadata.ssoEnabled). Existing providers keep working either way. Absent from servers older than
+            NE-2076.
+        sso_subscription_included (bool | Unset): Whether the tenant's active subscription includes SSO
+            (metadata.ssoEnabled), whatever the caller's role. Lets a platform administrator see that a tenant lacks the
+            option. Absent from servers older than NE-2076.
         identity_providers (list[SsoIdentityProvider] | Unset):
     """
 
     count: int
     next_key: None | str | Unset = UNSET
+    sso_setup_allowed: bool | Unset = UNSET
+    sso_subscription_included: bool | Unset = UNSET
     identity_providers: list[SsoIdentityProvider] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -39,6 +48,10 @@ class ListSsoIdentityProvidersGetResponse200Data:
             next_key = UNSET
         else:
             next_key = self.next_key
+
+        sso_setup_allowed = self.sso_setup_allowed
+
+        sso_subscription_included = self.sso_subscription_included
 
         identity_providers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.identity_providers, Unset):
@@ -56,6 +69,10 @@ class ListSsoIdentityProvidersGetResponse200Data:
         )
         if next_key is not UNSET:
             field_dict["nextKey"] = next_key
+        if sso_setup_allowed is not UNSET:
+            field_dict["ssoSetupAllowed"] = sso_setup_allowed
+        if sso_subscription_included is not UNSET:
+            field_dict["ssoSubscriptionIncluded"] = sso_subscription_included
         if identity_providers is not UNSET:
             field_dict["identityProviders"] = identity_providers
 
@@ -77,6 +94,10 @@ class ListSsoIdentityProvidersGetResponse200Data:
 
         next_key = _parse_next_key(d.pop("nextKey", UNSET))
 
+        sso_setup_allowed = d.pop("ssoSetupAllowed", UNSET)
+
+        sso_subscription_included = d.pop("ssoSubscriptionIncluded", UNSET)
+
         _identity_providers = d.pop("identityProviders", UNSET)
         identity_providers: list[SsoIdentityProvider] | Unset = UNSET
         if _identity_providers is not UNSET:
@@ -91,6 +112,8 @@ class ListSsoIdentityProvidersGetResponse200Data:
         list_sso_identity_providers_get_response_200_data = cls(
             count=count,
             next_key=next_key,
+            sso_setup_allowed=sso_setup_allowed,
+            sso_subscription_included=sso_subscription_included,
             identity_providers=identity_providers,
         )
 
