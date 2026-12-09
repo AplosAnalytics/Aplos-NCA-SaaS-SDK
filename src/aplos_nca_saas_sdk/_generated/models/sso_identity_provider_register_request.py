@@ -10,9 +10,6 @@ from typing_extensions import Self
 from ..models.sso_identity_provider_register_request_login_placement import (
     SsoIdentityProviderRegisterRequestLoginPlacement,
 )
-from ..models.sso_identity_provider_register_request_login_visibility import (
-    SsoIdentityProviderRegisterRequestLoginVisibility,
-)
 from ..models.sso_identity_provider_register_request_scope import (
     SsoIdentityProviderRegisterRequestScope,
 )
@@ -37,10 +34,6 @@ class SsoIdentityProviderRegisterRequest:
             provider_name (str | Unset): Optional, platform administrators only (403 otherwise). Permanent: it appears in
                 the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case).
                 Generated from displayName when omitted.
-            login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset): Deprecated: use loginPlacement
-                (listed = home, hidden = none). Do not send both. Platform administrators only choose the page (NE-2080): a
-                tenant administrator's provider goes on the home page, and sending anything other than home is 403 FORBIDDEN.
-                Default home.
             login_placement (SsoIdentityProviderRegisterRequestLoginPlacement | Unset): Login page that shows this
                 provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the
                 /sso/<provider> link). NE-2069. Platform administrators only choose the page (NE-2080): a tenant administrator's
@@ -60,7 +53,6 @@ class SsoIdentityProviderRegisterRequest:
     secret_expires_utc_ts: float
     display_name: str
     provider_name: str | Unset = UNSET
-    login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset = UNSET
     login_placement: SsoIdentityProviderRegisterRequestLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
     auto_provision: bool | Unset = UNSET
@@ -80,10 +72,6 @@ class SsoIdentityProviderRegisterRequest:
         display_name = self.display_name
 
         provider_name = self.provider_name
-
-        login_visibility: str | Unset = UNSET
-        if not isinstance(self.login_visibility, Unset):
-            login_visibility = self.login_visibility.value
 
         login_placement: str | Unset = UNSET
         if not isinstance(self.login_placement, Unset):
@@ -116,8 +104,6 @@ class SsoIdentityProviderRegisterRequest:
         )
         if provider_name is not UNSET:
             field_dict["providerName"] = provider_name
-        if login_visibility is not UNSET:
-            field_dict["loginVisibility"] = login_visibility
         if login_placement is not UNSET:
             field_dict["loginPlacement"] = login_placement
         if email_domains is not UNSET:
@@ -145,15 +131,6 @@ class SsoIdentityProviderRegisterRequest:
         display_name = d.pop("displayName")
 
         provider_name = d.pop("providerName", UNSET)
-
-        _login_visibility = d.pop("loginVisibility", UNSET)
-        login_visibility: SsoIdentityProviderRegisterRequestLoginVisibility | Unset
-        if isinstance(_login_visibility, Unset):
-            login_visibility = UNSET
-        else:
-            login_visibility = SsoIdentityProviderRegisterRequestLoginVisibility(
-                _login_visibility
-            )
 
         _login_placement = d.pop("loginPlacement", UNSET)
         login_placement: SsoIdentityProviderRegisterRequestLoginPlacement | Unset
@@ -184,7 +161,6 @@ class SsoIdentityProviderRegisterRequest:
             secret_expires_utc_ts=secret_expires_utc_ts,
             display_name=display_name,
             provider_name=provider_name,
-            login_visibility=login_visibility,
             login_placement=login_placement,
             email_domains=email_domains,
             auto_provision=auto_provision,

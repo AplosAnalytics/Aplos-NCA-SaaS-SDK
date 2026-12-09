@@ -9,9 +9,6 @@ from typing_extensions import Self
 from ..models.sso_identity_provider_adopt_request_login_placement import (
     SsoIdentityProviderAdoptRequestLoginPlacement,
 )
-from ..models.sso_identity_provider_adopt_request_login_visibility import (
-    SsoIdentityProviderAdoptRequestLoginVisibility,
-)
 from ..models.sso_identity_provider_adopt_request_scope import (
     SsoIdentityProviderAdoptRequestScope,
 )
@@ -29,8 +26,6 @@ class SsoIdentityProviderAdoptRequest:
             aplos_tenant_id (str | Unset): Aplos tenant that owns the provider. Required when no record exists yet.
             scope (SsoIdentityProviderAdoptRequestScope | Unset):  Default: SsoIdentityProviderAdoptRequestScope.PLATFORM.
             display_name (str | Unset): Sign-in button label. Default: 'Microsoft'.
-            login_visibility (SsoIdentityProviderAdoptRequestLoginVisibility | Unset): Deprecated: use loginPlacement
-                (listed = home, hidden = none). Do not send both.
             login_placement (SsoIdentityProviderAdoptRequestLoginPlacement | Unset): Login page that shows this provider's
                 button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link).
                 NE-2069. Default: what the record already implies, else home.
@@ -45,7 +40,6 @@ class SsoIdentityProviderAdoptRequest:
         SsoIdentityProviderAdoptRequestScope.PLATFORM
     )
     display_name: str | Unset = "Microsoft"
-    login_visibility: SsoIdentityProviderAdoptRequestLoginVisibility | Unset = UNSET
     login_placement: SsoIdentityProviderAdoptRequestLoginPlacement | Unset = UNSET
     secret_path: str | Unset = UNSET
     secret_expires_utc_ts: float | Unset = UNSET
@@ -59,10 +53,6 @@ class SsoIdentityProviderAdoptRequest:
             scope = self.scope.value
 
         display_name = self.display_name
-
-        login_visibility: str | Unset = UNSET
-        if not isinstance(self.login_visibility, Unset):
-            login_visibility = self.login_visibility.value
 
         login_placement: str | Unset = UNSET
         if not isinstance(self.login_placement, Unset):
@@ -83,8 +73,6 @@ class SsoIdentityProviderAdoptRequest:
             field_dict["scope"] = scope
         if display_name is not UNSET:
             field_dict["displayName"] = display_name
-        if login_visibility is not UNSET:
-            field_dict["loginVisibility"] = login_visibility
         if login_placement is not UNSET:
             field_dict["loginPlacement"] = login_placement
         if secret_path is not UNSET:
@@ -110,15 +98,6 @@ class SsoIdentityProviderAdoptRequest:
 
         display_name = d.pop("displayName", UNSET)
 
-        _login_visibility = d.pop("loginVisibility", UNSET)
-        login_visibility: SsoIdentityProviderAdoptRequestLoginVisibility | Unset
-        if isinstance(_login_visibility, Unset):
-            login_visibility = UNSET
-        else:
-            login_visibility = SsoIdentityProviderAdoptRequestLoginVisibility(
-                _login_visibility
-            )
-
         _login_placement = d.pop("loginPlacement", UNSET)
         login_placement: SsoIdentityProviderAdoptRequestLoginPlacement | Unset
         if isinstance(_login_placement, Unset):
@@ -138,7 +117,6 @@ class SsoIdentityProviderAdoptRequest:
             aplos_tenant_id=aplos_tenant_id,
             scope=scope,
             display_name=display_name,
-            login_visibility=login_visibility,
             login_placement=login_placement,
             secret_path=secret_path,
             secret_expires_utc_ts=secret_expires_utc_ts,

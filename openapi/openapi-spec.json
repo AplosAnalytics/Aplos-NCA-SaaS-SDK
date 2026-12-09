@@ -11912,14 +11912,6 @@
             "type": "string",
             "description": "Login button text."
           },
-          "loginVisibility": {
-            "type": "string",
-            "enum": [
-              "listed",
-              "hidden"
-            ],
-            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
-          },
           "loginPlacement": {
             "type": "string",
             "enum": [
@@ -11997,14 +11989,6 @@
             "type": "string",
             "default": "Microsoft",
             "description": "Sign-in button label."
-          },
-          "loginVisibility": {
-            "type": "string",
-            "enum": [
-              "listed",
-              "hidden"
-            ],
-            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
           },
           "loginPlacement": {
             "type": "string",
@@ -12163,14 +12147,6 @@
             "pattern": "^AzureAD-[A-Za-z0-9](?:[A-Za-z0-9-]{0,22}[A-Za-z0-9])?$",
             "maxLength": 32,
             "description": "Optional, platform administrators only (403 otherwise). Permanent: it appears in the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case). Generated from displayName when omitted."
-          },
-          "loginVisibility": {
-            "type": "string",
-            "enum": [
-              "listed",
-              "hidden"
-            ],
-            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both. Platform administrators only choose the page (NE-2080): a tenant administrator's provider goes on the home page, and sending anything other than home is 403 FORBIDDEN. Default home."
           },
           "loginPlacement": {
             "type": "string",
@@ -12334,14 +12310,6 @@
           "secretExpiresUtcTs": {
             "type": "number",
             "description": "Record a corrected secret expiry (Unix seconds, in the future) without changing the secret. Allowed for deployment-managed providers too. To replace the secret, use rotate-secret."
-          },
-          "loginVisibility": {
-            "type": "string",
-            "enum": [
-              "listed",
-              "hidden"
-            ],
-            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both. Platform administrators only (NE-2080): a tenant administrator may only resend the current placement; a different one is 403 FORBIDDEN and nothing changes."
           },
           "loginPlacement": {
             "type": "string",

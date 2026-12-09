@@ -10,9 +10,6 @@ from typing_extensions import Self
 from ..models.sso_identity_provider_update_request_login_placement import (
     SsoIdentityProviderUpdateRequestLoginPlacement,
 )
-from ..models.sso_identity_provider_update_request_login_visibility import (
-    SsoIdentityProviderUpdateRequestLoginVisibility,
-)
 from ..models.sso_identity_provider_update_request_status import (
     SsoIdentityProviderUpdateRequestStatus,
 )
@@ -30,9 +27,6 @@ class SsoIdentityProviderUpdateRequest:
         client_id (str | Unset): Not allowed for managedBy=iac.
         secret_expires_utc_ts (float | Unset): Record a corrected secret expiry (Unix seconds, in the future) without
             changing the secret. Allowed for deployment-managed providers too. To replace the secret, use rotate-secret.
-        login_visibility (SsoIdentityProviderUpdateRequestLoginVisibility | Unset): Deprecated: use loginPlacement
-            (listed = home, hidden = none). Do not send both. Platform administrators only (NE-2080): a tenant administrator
-            may only resend the current placement; a different one is 403 FORBIDDEN and nothing changes.
         login_placement (SsoIdentityProviderUpdateRequestLoginPlacement | Unset): Login page that shows this provider's
             button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link).
             NE-2069. Platform administrators only (NE-2080): a tenant administrator may only resend the current placement; a
@@ -50,7 +44,6 @@ class SsoIdentityProviderUpdateRequest:
     display_name: str | Unset = UNSET
     client_id: str | Unset = UNSET
     secret_expires_utc_ts: float | Unset = UNSET
-    login_visibility: SsoIdentityProviderUpdateRequestLoginVisibility | Unset = UNSET
     login_placement: SsoIdentityProviderUpdateRequestLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
     auto_provision: bool | Unset = UNSET
@@ -64,10 +57,6 @@ class SsoIdentityProviderUpdateRequest:
         client_id = self.client_id
 
         secret_expires_utc_ts = self.secret_expires_utc_ts
-
-        login_visibility: str | Unset = UNSET
-        if not isinstance(self.login_visibility, Unset):
-            login_visibility = self.login_visibility.value
 
         login_placement: str | Unset = UNSET
         if not isinstance(self.login_placement, Unset):
@@ -96,8 +85,6 @@ class SsoIdentityProviderUpdateRequest:
             field_dict["clientId"] = client_id
         if secret_expires_utc_ts is not UNSET:
             field_dict["secretExpiresUtcTs"] = secret_expires_utc_ts
-        if login_visibility is not UNSET:
-            field_dict["loginVisibility"] = login_visibility
         if login_placement is not UNSET:
             field_dict["loginPlacement"] = login_placement
         if email_domains is not UNSET:
@@ -119,15 +106,6 @@ class SsoIdentityProviderUpdateRequest:
         client_id = d.pop("clientId", UNSET)
 
         secret_expires_utc_ts = d.pop("secretExpiresUtcTs", UNSET)
-
-        _login_visibility = d.pop("loginVisibility", UNSET)
-        login_visibility: SsoIdentityProviderUpdateRequestLoginVisibility | Unset
-        if isinstance(_login_visibility, Unset):
-            login_visibility = UNSET
-        else:
-            login_visibility = SsoIdentityProviderUpdateRequestLoginVisibility(
-                _login_visibility
-            )
 
         _login_placement = d.pop("loginPlacement", UNSET)
         login_placement: SsoIdentityProviderUpdateRequestLoginPlacement | Unset
@@ -155,7 +133,6 @@ class SsoIdentityProviderUpdateRequest:
             display_name=display_name,
             client_id=client_id,
             secret_expires_utc_ts=secret_expires_utc_ts,
-            login_visibility=login_visibility,
             login_placement=login_placement,
             email_domains=email_domains,
             auto_provision=auto_provision,

@@ -372,9 +372,6 @@ from .sso_identity_provider_adopt_request import SsoIdentityProviderAdoptRequest
 from .sso_identity_provider_adopt_request_login_placement import (
     SsoIdentityProviderAdoptRequestLoginPlacement,
 )
-from .sso_identity_provider_adopt_request_login_visibility import (
-    SsoIdentityProviderAdoptRequestLoginVisibility,
-)
 from .sso_identity_provider_adopt_request_scope import (
     SsoIdentityProviderAdoptRequestScope,
 )
@@ -391,14 +388,10 @@ from .sso_identity_provider_check_result_steps_item_name import (
 )
 from .sso_identity_provider_list_extras import SsoIdentityProviderListExtras
 from .sso_identity_provider_login_placement import SsoIdentityProviderLoginPlacement
-from .sso_identity_provider_login_visibility import SsoIdentityProviderLoginVisibility
 from .sso_identity_provider_managed_by import SsoIdentityProviderManagedBy
 from .sso_identity_provider_register_request import SsoIdentityProviderRegisterRequest
 from .sso_identity_provider_register_request_login_placement import (
     SsoIdentityProviderRegisterRequestLoginPlacement,
-)
-from .sso_identity_provider_register_request_login_visibility import (
-    SsoIdentityProviderRegisterRequestLoginVisibility,
 )
 from .sso_identity_provider_register_request_scope import (
     SsoIdentityProviderRegisterRequestScope,
@@ -422,9 +415,6 @@ from .sso_identity_provider_status_secret_status import (
 from .sso_identity_provider_update_request import SsoIdentityProviderUpdateRequest
 from .sso_identity_provider_update_request_login_placement import (
     SsoIdentityProviderUpdateRequestLoginPlacement,
-)
-from .sso_identity_provider_update_request_login_visibility import (
-    SsoIdentityProviderUpdateRequestLoginVisibility,
 )
 from .sso_identity_provider_update_request_status import (
     SsoIdentityProviderUpdateRequestStatus,
@@ -709,7 +699,6 @@ __all__ = (
     "SsoIdentityProvider",
     "SsoIdentityProviderAdoptRequest",
     "SsoIdentityProviderAdoptRequestLoginPlacement",
-    "SsoIdentityProviderAdoptRequestLoginVisibility",
     "SsoIdentityProviderAdoptRequestScope",
     "SsoIdentityProviderAdoptionReport",
     "SsoIdentityProviderAdoptionReportChanges",
@@ -718,11 +707,9 @@ __all__ = (
     "SsoIdentityProviderCheckResultStepsItemName",
     "SsoIdentityProviderListExtras",
     "SsoIdentityProviderLoginPlacement",
-    "SsoIdentityProviderLoginVisibility",
     "SsoIdentityProviderManagedBy",
     "SsoIdentityProviderRegisterRequest",
     "SsoIdentityProviderRegisterRequestLoginPlacement",
-    "SsoIdentityProviderRegisterRequestLoginVisibility",
     "SsoIdentityProviderRegisterRequestScope",
     "SsoIdentityProviderScope",
     "SsoIdentityProviderSecretRotateRequest",
@@ -734,7 +721,6 @@ __all__ = (
     "SsoIdentityProviderStatusSecretStatus",
     "SsoIdentityProviderUpdateRequest",
     "SsoIdentityProviderUpdateRequestLoginPlacement",
-    "SsoIdentityProviderUpdateRequestLoginVisibility",
     "SsoIdentityProviderUpdateRequestStatus",
     "SsoUnregisteredIdentityProvider",
     "Subscription",
