@@ -12170,7 +12170,7 @@
               "listed",
               "hidden"
             ],
-            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
+            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both. Platform administrators only choose the page (NE-2080): a tenant administrator's provider goes on the home page, and sending anything other than home is 403 FORBIDDEN. Default home."
           },
           "loginPlacement": {
             "type": "string",
@@ -12180,7 +12180,7 @@
               "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Default none."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Platform administrators only choose the page (NE-2080): a tenant administrator's provider goes on the home page, and sending anything other than home is 403 FORBIDDEN. Default home."
           },
           "emailDomains": {
             "type": "array",
@@ -12341,7 +12341,7 @@
               "listed",
               "hidden"
             ],
-            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both."
+            "description": "Deprecated: use loginPlacement (listed = home, hidden = none). Do not send both. Platform administrators only (NE-2080): a tenant administrator may only resend the current placement; a different one is 403 FORBIDDEN and nothing changes."
           },
           "loginPlacement": {
             "type": "string",
@@ -12351,7 +12351,7 @@
               "both",
               "none"
             ],
-            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069."
+            "description": "Login page that shows this provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069. Platform administrators only (NE-2080): a tenant administrator may only resend the current placement; a different one is 403 FORBIDDEN and nothing changes."
           },
           "emailDomains": {
             "type": "array",

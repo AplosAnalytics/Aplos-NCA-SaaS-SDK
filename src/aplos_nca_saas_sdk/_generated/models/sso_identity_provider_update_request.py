@@ -31,10 +31,12 @@ class SsoIdentityProviderUpdateRequest:
         secret_expires_utc_ts (float | Unset): Record a corrected secret expiry (Unix seconds, in the future) without
             changing the secret. Allowed for deployment-managed providers too. To replace the secret, use rotate-secret.
         login_visibility (SsoIdentityProviderUpdateRequestLoginVisibility | Unset): Deprecated: use loginPlacement
-            (listed = home, hidden = none). Do not send both.
+            (listed = home, hidden = none). Do not send both. Platform administrators only (NE-2080): a tenant administrator
+            may only resend the current placement; a different one is 403 FORBIDDEN and nothing changes.
         login_placement (SsoIdentityProviderUpdateRequestLoginPlacement | Unset): Login page that shows this provider's
             button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link).
-            NE-2069.
+            NE-2069. Platform administrators only (NE-2080): a tenant administrator may only resend the current placement; a
+            different one is 403 FORBIDDEN and nothing changes.
         email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
             per deployment. Only platform administrators can set them. NE-2069. Send the full list; [] removes all.
         auto_provision (bool | Unset): Retired (NE-1991): SSO never creates users; add each user, with their roles,

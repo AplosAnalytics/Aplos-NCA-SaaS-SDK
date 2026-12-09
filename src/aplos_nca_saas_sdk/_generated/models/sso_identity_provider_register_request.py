@@ -38,10 +38,13 @@ class SsoIdentityProviderRegisterRequest:
                 the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case).
                 Generated from displayName when omitted.
             login_visibility (SsoIdentityProviderRegisterRequestLoginVisibility | Unset): Deprecated: use loginPlacement
-                (listed = home, hidden = none). Do not send both.
+                (listed = home, hidden = none). Do not send both. Platform administrators only choose the page (NE-2080): a
+                tenant administrator's provider goes on the home page, and sending anything other than home is 403 FORBIDDEN.
+                Default home.
             login_placement (SsoIdentityProviderRegisterRequestLoginPlacement | Unset): Login page that shows this
                 provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the
-                /sso/<provider> link). NE-2069. Default none.
+                /sso/<provider> link). NE-2069. Platform administrators only choose the page (NE-2080): a tenant administrator's
+                provider goes on the home page, and sending anything other than home is 403 FORBIDDEN. Default home.
             email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
                 per deployment. Only platform administrators can set them. NE-2069.
             auto_provision (bool | Unset): Retired (NE-1991): SSO never creates users; add each user, with their roles,
