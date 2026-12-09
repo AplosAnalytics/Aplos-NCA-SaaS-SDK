@@ -30,6 +30,11 @@ class ListSsoIdentityProvidersGetResponse200Data:
         sso_subscription_included (bool | Unset): Whether the tenant's active subscription includes SSO
             (metadata.ssoEnabled), whatever the caller's role. Lets a platform administrator see that a tenant lacks the
             option. Absent from servers older than NE-2076.
+        sso_domain_self_service (bool | Unset): Whether the tenant's active subscription has SSO domain self-service
+            (metadata.ssoDomainSelfService), whatever the caller's role. NE-2087. Absent from older servers.
+        sso_domains_editable (bool | Unset): Whether this caller may set email domains: always for platform
+            administrators; for tenant administrators and user managers only with domain self-service. NE-2087. Absent from
+            older servers.
         identity_providers (list[SsoIdentityProvider] | Unset):
     """
 
@@ -37,6 +42,8 @@ class ListSsoIdentityProvidersGetResponse200Data:
     next_key: None | str | Unset = UNSET
     sso_setup_allowed: bool | Unset = UNSET
     sso_subscription_included: bool | Unset = UNSET
+    sso_domain_self_service: bool | Unset = UNSET
+    sso_domains_editable: bool | Unset = UNSET
     identity_providers: list[SsoIdentityProvider] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,6 +59,10 @@ class ListSsoIdentityProvidersGetResponse200Data:
         sso_setup_allowed = self.sso_setup_allowed
 
         sso_subscription_included = self.sso_subscription_included
+
+        sso_domain_self_service = self.sso_domain_self_service
+
+        sso_domains_editable = self.sso_domains_editable
 
         identity_providers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.identity_providers, Unset):
@@ -73,6 +84,10 @@ class ListSsoIdentityProvidersGetResponse200Data:
             field_dict["ssoSetupAllowed"] = sso_setup_allowed
         if sso_subscription_included is not UNSET:
             field_dict["ssoSubscriptionIncluded"] = sso_subscription_included
+        if sso_domain_self_service is not UNSET:
+            field_dict["ssoDomainSelfService"] = sso_domain_self_service
+        if sso_domains_editable is not UNSET:
+            field_dict["ssoDomainsEditable"] = sso_domains_editable
         if identity_providers is not UNSET:
             field_dict["identityProviders"] = identity_providers
 
@@ -98,6 +113,10 @@ class ListSsoIdentityProvidersGetResponse200Data:
 
         sso_subscription_included = d.pop("ssoSubscriptionIncluded", UNSET)
 
+        sso_domain_self_service = d.pop("ssoDomainSelfService", UNSET)
+
+        sso_domains_editable = d.pop("ssoDomainsEditable", UNSET)
+
         _identity_providers = d.pop("identityProviders", UNSET)
         identity_providers: list[SsoIdentityProvider] | Unset = UNSET
         if _identity_providers is not UNSET:
@@ -114,6 +133,8 @@ class ListSsoIdentityProvidersGetResponse200Data:
             next_key=next_key,
             sso_setup_allowed=sso_setup_allowed,
             sso_subscription_included=sso_subscription_included,
+            sso_domain_self_service=sso_domain_self_service,
+            sso_domains_editable=sso_domains_editable,
             identity_providers=identity_providers,
         )
 

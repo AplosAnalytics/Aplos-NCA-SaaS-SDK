@@ -12115,6 +12115,14 @@
           "ssoSubscriptionIncluded": {
             "type": "boolean",
             "description": "Whether the tenant's active subscription includes SSO (metadata.ssoEnabled), whatever the caller's role. Lets a platform administrator see that a tenant lacks the option. Absent from servers older than NE-2076."
+          },
+          "ssoDomainSelfService": {
+            "type": "boolean",
+            "description": "Whether the tenant's active subscription has SSO domain self-service (metadata.ssoDomainSelfService), whatever the caller's role. NE-2087. Absent from older servers."
+          },
+          "ssoDomainsEditable": {
+            "type": "boolean",
+            "description": "Whether this caller may set email domains: always for platform administrators; for tenant administrators and user managers only with domain self-service. NE-2087. Absent from older servers."
           }
         }
       },
@@ -12163,7 +12171,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069."
+            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. NE-2069. Platform administrators always; tenant administrators and user managers only when the tenant's subscription has SSO domain self-service (metadata.ssoDomainSelfService), otherwise 403 FORBIDDEN (NE-2087)."
           },
           "autoProvision": {
             "type": "boolean",
@@ -12326,7 +12334,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069. Send the full list; [] removes all."
+            "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. NE-2069. Send the full list; [] removes all. Platform administrators always; tenant administrators and user managers only when the tenant's subscription has SSO domain self-service (metadata.ssoDomainSelfService), otherwise 403 FORBIDDEN (NE-2087)."
           },
           "autoProvision": {
             "type": "boolean",
@@ -12574,6 +12582,10 @@
               "ssoEnabled": {
                 "type": "boolean",
                 "description": "SSO option (NE-2076): when true, tenant administrators may add SSO identity providers. Platform administrators always may. Missing means off."
+              },
+              "ssoDomainSelfService": {
+                "type": "boolean",
+                "description": "SSO domain self-service (NE-2087): when true, the tenant's administrators and user managers may set the email domains of their SSO identity providers. For dedicated deployments. Platform administrators always may. Missing means off."
               },
               "restrictedGraceDays": {
                 "type": "integer"

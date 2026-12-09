@@ -30,6 +30,9 @@ class SubscriptionMetadata:
             download_authorized (bool | Unset):
             sso_enabled (bool | Unset): SSO option (NE-2076): when true, tenant administrators may add SSO identity
                 providers. Platform administrators always may. Missing means off.
+            sso_domain_self_service (bool | Unset): SSO domain self-service (NE-2087): when true, the tenant's
+                administrators and user managers may set the email domains of their SSO identity providers. For dedicated
+                deployments. Platform administrators always may. Missing means off.
             restricted_grace_days (int | Unset):
             expired_grace_days (int | Unset):
             payment_grace_days (int | Unset):
@@ -42,6 +45,7 @@ class SubscriptionMetadata:
     max_storage_bytes: int | Unset = UNSET
     download_authorized: bool | Unset = UNSET
     sso_enabled: bool | Unset = UNSET
+    sso_domain_self_service: bool | Unset = UNSET
     restricted_grace_days: int | Unset = UNSET
     expired_grace_days: int | Unset = UNSET
     payment_grace_days: int | Unset = UNSET
@@ -61,6 +65,8 @@ class SubscriptionMetadata:
         download_authorized = self.download_authorized
 
         sso_enabled = self.sso_enabled
+
+        sso_domain_self_service = self.sso_domain_self_service
 
         restricted_grace_days = self.restricted_grace_days
 
@@ -85,6 +91,8 @@ class SubscriptionMetadata:
             field_dict["downloadAuthorized"] = download_authorized
         if sso_enabled is not UNSET:
             field_dict["ssoEnabled"] = sso_enabled
+        if sso_domain_self_service is not UNSET:
+            field_dict["ssoDomainSelfService"] = sso_domain_self_service
         if restricted_grace_days is not UNSET:
             field_dict["restrictedGraceDays"] = restricted_grace_days
         if expired_grace_days is not UNSET:
@@ -111,6 +119,8 @@ class SubscriptionMetadata:
 
         sso_enabled = d.pop("ssoEnabled", UNSET)
 
+        sso_domain_self_service = d.pop("ssoDomainSelfService", UNSET)
+
         restricted_grace_days = d.pop("restrictedGraceDays", UNSET)
 
         expired_grace_days = d.pop("expiredGraceDays", UNSET)
@@ -125,6 +135,7 @@ class SubscriptionMetadata:
             max_storage_bytes=max_storage_bytes,
             download_authorized=download_authorized,
             sso_enabled=sso_enabled,
+            sso_domain_self_service=sso_domain_self_service,
             restricted_grace_days=restricted_grace_days,
             expired_grace_days=expired_grace_days,
             payment_grace_days=payment_grace_days,

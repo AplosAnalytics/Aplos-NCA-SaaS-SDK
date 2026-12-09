@@ -24,16 +24,27 @@ class SsoIdentityProviderListExtras:
         sso_subscription_included (bool | Unset): Whether the tenant's active subscription includes SSO
             (metadata.ssoEnabled), whatever the caller's role. Lets a platform administrator see that a tenant lacks the
             option. Absent from servers older than NE-2076.
+        sso_domain_self_service (bool | Unset): Whether the tenant's active subscription has SSO domain self-service
+            (metadata.ssoDomainSelfService), whatever the caller's role. NE-2087. Absent from older servers.
+        sso_domains_editable (bool | Unset): Whether this caller may set email domains: always for platform
+            administrators; for tenant administrators and user managers only with domain self-service. NE-2087. Absent from
+            older servers.
     """
 
     sso_setup_allowed: bool | Unset = UNSET
     sso_subscription_included: bool | Unset = UNSET
+    sso_domain_self_service: bool | Unset = UNSET
+    sso_domains_editable: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         sso_setup_allowed = self.sso_setup_allowed
 
         sso_subscription_included = self.sso_subscription_included
+
+        sso_domain_self_service = self.sso_domain_self_service
+
+        sso_domains_editable = self.sso_domains_editable
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -42,6 +53,10 @@ class SsoIdentityProviderListExtras:
             field_dict["ssoSetupAllowed"] = sso_setup_allowed
         if sso_subscription_included is not UNSET:
             field_dict["ssoSubscriptionIncluded"] = sso_subscription_included
+        if sso_domain_self_service is not UNSET:
+            field_dict["ssoDomainSelfService"] = sso_domain_self_service
+        if sso_domains_editable is not UNSET:
+            field_dict["ssoDomainsEditable"] = sso_domains_editable
 
         return field_dict
 
@@ -52,9 +67,15 @@ class SsoIdentityProviderListExtras:
 
         sso_subscription_included = d.pop("ssoSubscriptionIncluded", UNSET)
 
+        sso_domain_self_service = d.pop("ssoDomainSelfService", UNSET)
+
+        sso_domains_editable = d.pop("ssoDomainsEditable", UNSET)
+
         sso_identity_provider_list_extras = cls(
             sso_setup_allowed=sso_setup_allowed,
             sso_subscription_included=sso_subscription_included,
+            sso_domain_self_service=sso_domain_self_service,
+            sso_domains_editable=sso_domains_editable,
         )
 
         sso_identity_provider_list_extras.additional_properties = d

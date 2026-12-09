@@ -32,7 +32,9 @@ class SsoIdentityProviderUpdateRequest:
             NE-2069. Platform administrators only (NE-2080): a tenant administrator may only resend the current placement; a
             different one is 403 FORBIDDEN and nothing changes.
         email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
-            per deployment. Only platform administrators can set them. NE-2069. Send the full list; [] removes all.
+            per deployment. NE-2069. Send the full list; [] removes all. Platform administrators always; tenant
+            administrators and user managers only when the tenant's subscription has SSO domain self-service
+            (metadata.ssoDomainSelfService), otherwise 403 FORBIDDEN (NE-2087).
         auto_provision (bool | Unset): Retired (NE-1991): SSO never creates users; add each user, with their roles,
             under Users. Only false is accepted; true returns 400.
         default_roles (list[str] | Unset): Retired (NE-1991): SSO never creates users; add each user, with their roles,
