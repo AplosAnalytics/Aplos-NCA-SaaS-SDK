@@ -44,6 +44,8 @@ class SsoIdentityProvider:
             secret_expires_utc_ts (float | Unset): When the current secret expires (Unix seconds).
             managed_by (SsoIdentityProviderManagedBy | Unset): iac: created by the deployment; secret and client id are
                 changed through the deployment.
+            replaced_by (str | Unset): Set when this provider was replaced under a new name (NE-2063): the provider that
+                took over. A replaced provider stays disabled; replacing the new one with this name restores it.
             created_by (str | Unset):
             updated_by (str | Unset):
     """
@@ -61,6 +63,7 @@ class SsoIdentityProvider:
     secret_set_utc_ts: float | Unset = UNSET
     secret_expires_utc_ts: float | Unset = UNSET
     managed_by: SsoIdentityProviderManagedBy | Unset = UNSET
+    replaced_by: str | Unset = UNSET
     created_by: str | Unset = UNSET
     updated_by: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -100,6 +103,8 @@ class SsoIdentityProvider:
         if not isinstance(self.managed_by, Unset):
             managed_by = self.managed_by.value
 
+        replaced_by = self.replaced_by
+
         created_by = self.created_by
 
         updated_by = self.updated_by
@@ -133,6 +138,8 @@ class SsoIdentityProvider:
             field_dict["secretExpiresUtcTs"] = secret_expires_utc_ts
         if managed_by is not UNSET:
             field_dict["managedBy"] = managed_by
+        if replaced_by is not UNSET:
+            field_dict["replacedBy"] = replaced_by
         if created_by is not UNSET:
             field_dict["createdBy"] = created_by
         if updated_by is not UNSET:
@@ -184,6 +191,8 @@ class SsoIdentityProvider:
         else:
             managed_by = SsoIdentityProviderManagedBy(_managed_by)
 
+        replaced_by = d.pop("replacedBy", UNSET)
+
         created_by = d.pop("createdBy", UNSET)
 
         updated_by = d.pop("updatedBy", UNSET)
@@ -202,6 +211,7 @@ class SsoIdentityProvider:
             secret_set_utc_ts=secret_set_utc_ts,
             secret_expires_utc_ts=secret_expires_utc_ts,
             managed_by=managed_by,
+            replaced_by=replaced_by,
             created_by=created_by,
             updated_by=updated_by,
         )

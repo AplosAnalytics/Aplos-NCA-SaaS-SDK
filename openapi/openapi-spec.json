@@ -4248,6 +4248,126 @@
         }
       }
     },
+    "/v3/platform/sso/identity-providers/{provider-name}/replace": {
+      "post": {
+        "operationId": "replaceSsoIdentityProviderPost",
+        "x-display-name": "Replace SSO Identity Provider",
+        "summary": "SSO: Replace an identity provider under a new name (or restore the one it replaced); dry run by default (platform admins). NE-2063",
+        "tags": [
+          "sso-identity-providers"
+        ],
+        "x-permissions": [
+          {
+            "dynamodb": "read",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "dynamodb": "write",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "dynamodb": "delete",
+            "table": "{{DYNAMODB_APP_TABLE_NAME}}"
+          },
+          {
+            "name": "Cognito",
+            "description": "Create, restore or delete SSO identity providers and update the web client provider list (NE-2063)",
+            "sid": "SsoIdpCognitoReplace",
+            "actions": [
+              "cognito-idp:CreateIdentityProvider",
+              "cognito-idp:UpdateIdentityProvider",
+              "cognito-idp:DeleteIdentityProvider",
+              "cognito-idp:DescribeIdentityProvider",
+              "cognito-idp:ListIdentityProviders",
+              "cognito-idp:DescribeUserPoolClient",
+              "cognito-idp:UpdateUserPoolClient"
+            ],
+            "resources": [
+              "arn:aws:cognito-idp:{{AWS_REGION}}:{{AWS_ACCOUNT}}:userpool/*"
+            ]
+          },
+          {
+            "name": "SecretsManager",
+            "description": "Copy the SSO client secret to the new provider's path; read the old one when Cognito does not return it (NE-2063)",
+            "sid": "SsoIdpSecretsReplace",
+            "actions": [
+              "secretsmanager:CreateSecret",
+              "secretsmanager:PutSecretValue",
+              "secretsmanager:GetSecretValue",
+              "secretsmanager:DeleteSecret",
+              "secretsmanager:DescribeSecret"
+            ],
+            "resources": [
+              "arn:aws:secretsmanager:{{AWS_REGION}}:{{AWS_ACCOUNT}}:secret:aplos-nca-saas/{{DEPLOYMENT_NAMESPACE}}/sso/*"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "provider-name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SsoIdentityProviderReplaceRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CognitoJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/SuccessEnvelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/SsoIdentityProviderReplacementReport"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/v3/tenants/{tenant-id}/sso/identity-providers/{provider-name}/secret": {
       "post": {
         "operationId": "rotateSsoIdentityProviderSecretPost",
@@ -11955,6 +12075,10 @@
             ],
             "description": "iac: created by the deployment; secret and client id are changed through the deployment."
           },
+          "replacedBy": {
+            "type": "string",
+            "description": "Set when this provider was replaced under a new name (NE-2063): the provider that took over. A replaced provider stays disabled; replacing the new one with this name restores it."
+          },
           "createdBy": {
             "type": "string"
           },
@@ -12206,6 +12330,154 @@
           "secretExpiresUtcTs",
           "displayName"
         ]
+      },
+      "SsoIdentityProviderReplaceRequest": {
+        "type": "object",
+        "description": "Re-create an identity provider under a new name (provider names cannot be changed). The new provider gets the old one's Azure directory, client id, client secret, owner, placement, email domains and status. When the new name is the provider this one replaced, that provider is restored instead (round trip). NE-2063.",
+        "properties": {
+          "newProviderName": {
+            "type": "string",
+            "pattern": "^AzureAD-[A-Za-z0-9](?:[A-Za-z0-9-]{0,22}[A-Za-z0-9])?$",
+            "description": "The new provider name: 'AzureAD-' followed by up to 24 letters, digits or inner hyphens. Must not be in use, unless it is the provider this one replaced."
+          },
+          "oldProvider": {
+            "type": "string",
+            "enum": [
+              "disable",
+              "delete"
+            ],
+            "default": "disable",
+            "description": "disable keeps the old provider in Cognito but off the login page and the app client, marked replacedBy. delete removes it; refused while the deployment still defines it."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "tenant",
+              "platform"
+            ],
+            "description": "tenant locks the provider to its tenant's users; platform does not. Default: the current scope."
+          },
+          "aplosTenantId": {
+            "type": "string",
+            "description": "Aplos tenant that owns the new provider. Default: the current owner."
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Sign-in button label. Default: the current label."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "true returns the plan without changing anything."
+          }
+        },
+        "required": [
+          "newProviderName"
+        ],
+        "additionalProperties": false
+      },
+      "SsoIdentityProviderReplacementReport": {
+        "type": "object",
+        "description": "What a provider replacement did, or would do in a dry run. The client secret is never returned. NE-2063.",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "create",
+              "reverse"
+            ],
+            "description": "create makes a new provider; reverse restores the provider this one replaced."
+          },
+          "oldProviderName": {
+            "type": "string"
+          },
+          "newProviderName": {
+            "type": "string"
+          },
+          "oldProviderAction": {
+            "type": "string",
+            "enum": [
+              "disable",
+              "delete"
+            ]
+          },
+          "aplosTenantId": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "tenant",
+              "platform"
+            ]
+          },
+          "tenantLocked": {
+            "type": "boolean"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "loginPlacement": {
+            "type": "string",
+            "enum": [
+              "home",
+              "form",
+              "both",
+              "none"
+            ]
+          },
+          "emailDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled"
+            ]
+          },
+          "managedBy": {
+            "type": "string",
+            "enum": [
+              "api",
+              "iac"
+            ]
+          },
+          "azureTenantId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "newProviderRecord": {
+            "$ref": "#/components/schemas/SsoIdentityProvider"
+          }
+        },
+        "required": [
+          "mode",
+          "oldProviderName",
+          "newProviderName",
+          "oldProviderAction",
+          "warnings",
+          "dryRun",
+          "applied"
+        ],
+        "additionalProperties": true
       },
       "SsoIdentityProviderSecretRotateRequest": {
         "type": "object",

@@ -353,6 +353,9 @@ from .register_feature_key_post_response_201 import RegisterFeatureKeyPostRespon
 from .register_sso_identity_provider_post_response_201 import (
     RegisterSsoIdentityProviderPostResponse201,
 )
+from .replace_sso_identity_provider_post_response_200 import (
+    ReplaceSsoIdentityProviderPostResponse200,
+)
 from .report_template import ReportTemplate
 from .revalidate_self_post_body import RevalidateSelfPostBody
 from .role_capabilities_get_response_200 import RoleCapabilitiesGetResponse200
@@ -395,6 +398,34 @@ from .sso_identity_provider_register_request_login_placement import (
 )
 from .sso_identity_provider_register_request_scope import (
     SsoIdentityProviderRegisterRequestScope,
+)
+from .sso_identity_provider_replace_request import SsoIdentityProviderReplaceRequest
+from .sso_identity_provider_replace_request_old_provider import (
+    SsoIdentityProviderReplaceRequestOldProvider,
+)
+from .sso_identity_provider_replace_request_scope import (
+    SsoIdentityProviderReplaceRequestScope,
+)
+from .sso_identity_provider_replacement_report import (
+    SsoIdentityProviderReplacementReport,
+)
+from .sso_identity_provider_replacement_report_login_placement import (
+    SsoIdentityProviderReplacementReportLoginPlacement,
+)
+from .sso_identity_provider_replacement_report_managed_by import (
+    SsoIdentityProviderReplacementReportManagedBy,
+)
+from .sso_identity_provider_replacement_report_mode import (
+    SsoIdentityProviderReplacementReportMode,
+)
+from .sso_identity_provider_replacement_report_old_provider_action import (
+    SsoIdentityProviderReplacementReportOldProviderAction,
+)
+from .sso_identity_provider_replacement_report_scope import (
+    SsoIdentityProviderReplacementReportScope,
+)
+from .sso_identity_provider_replacement_report_status import (
+    SsoIdentityProviderReplacementReportStatus,
 )
 from .sso_identity_provider_scope import SsoIdentityProviderScope
 from .sso_identity_provider_secret_rotate_request import (
@@ -684,6 +715,7 @@ __all__ = (
     "QueueAcceptedResponseStatus",
     "RegisterFeatureKeyPostResponse201",
     "RegisterSsoIdentityProviderPostResponse201",
+    "ReplaceSsoIdentityProviderPostResponse200",
     "ReportTemplate",
     "RevalidateSelfPostBody",
     "RoleCapabilitiesGetResponse200",
@@ -711,6 +743,16 @@ __all__ = (
     "SsoIdentityProviderRegisterRequest",
     "SsoIdentityProviderRegisterRequestLoginPlacement",
     "SsoIdentityProviderRegisterRequestScope",
+    "SsoIdentityProviderReplaceRequest",
+    "SsoIdentityProviderReplaceRequestOldProvider",
+    "SsoIdentityProviderReplaceRequestScope",
+    "SsoIdentityProviderReplacementReport",
+    "SsoIdentityProviderReplacementReportLoginPlacement",
+    "SsoIdentityProviderReplacementReportManagedBy",
+    "SsoIdentityProviderReplacementReportMode",
+    "SsoIdentityProviderReplacementReportOldProviderAction",
+    "SsoIdentityProviderReplacementReportScope",
+    "SsoIdentityProviderReplacementReportStatus",
     "SsoIdentityProviderScope",
     "SsoIdentityProviderSecretRotateRequest",
     "SsoIdentityProviderSsoIdentityProviderState",
