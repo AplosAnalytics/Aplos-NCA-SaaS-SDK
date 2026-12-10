@@ -30,7 +30,9 @@ class SsoIdentityProviderConfig(ConfigBase):
         self.azure_tenant_id: Optional[str] = None
         self.client_id: Optional[str] = None
         self.client_secret_env: str = self.DEFAULT_SECRET_ENV
-        self.display_name: str = "SDK Integration Test"
+        # NE-2094: the provider name replaces the retired button label. Empty means the
+        # server generates one from the tenant name.
+        self.provider_name: Optional[str] = None
         self.secret_expires_days: int = 30
 
     @property
@@ -55,5 +57,5 @@ class SsoIdentityProviderConfig(ConfigBase):
         self.azure_tenant_id = test_config.get("azure_tenant_id")
         self.client_id = test_config.get("client_id")
         self.client_secret_env = test_config.get("client_secret_env") or self.DEFAULT_SECRET_ENV
-        self.display_name = test_config.get("display_name") or self.display_name
+        self.provider_name = test_config.get("provider_name") or None
         self.secret_expires_days = int(test_config.get("secret_expires_days", self.secret_expires_days))

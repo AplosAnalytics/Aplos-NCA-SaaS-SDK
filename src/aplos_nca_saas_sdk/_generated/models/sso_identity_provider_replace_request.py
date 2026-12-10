@@ -32,7 +32,6 @@ class SsoIdentityProviderReplaceRequest:
             scope (SsoIdentityProviderReplaceRequestScope | Unset): tenant locks the provider to its tenant's users;
                 platform does not. Default: the current scope.
             aplos_tenant_id (str | Unset): Aplos tenant that owns the new provider. Default: the current owner.
-            display_name (str | Unset): Sign-in button label. Default: the current label.
             dry_run (bool | Unset): true returns the plan without changing anything. Default: True.
     """
 
@@ -42,7 +41,6 @@ class SsoIdentityProviderReplaceRequest:
     )
     scope: SsoIdentityProviderReplaceRequestScope | Unset = UNSET
     aplos_tenant_id: str | Unset = UNSET
-    display_name: str | Unset = UNSET
     dry_run: bool | Unset = True
 
     def to_dict(self) -> dict[str, Any]:
@@ -57,8 +55,6 @@ class SsoIdentityProviderReplaceRequest:
             scope = self.scope.value
 
         aplos_tenant_id = self.aplos_tenant_id
-
-        display_name = self.display_name
 
         dry_run = self.dry_run
 
@@ -75,8 +71,6 @@ class SsoIdentityProviderReplaceRequest:
             field_dict["scope"] = scope
         if aplos_tenant_id is not UNSET:
             field_dict["aplosTenantId"] = aplos_tenant_id
-        if display_name is not UNSET:
-            field_dict["displayName"] = display_name
         if dry_run is not UNSET:
             field_dict["dryRun"] = dry_run
 
@@ -103,8 +97,6 @@ class SsoIdentityProviderReplaceRequest:
 
         aplos_tenant_id = d.pop("aplosTenantId", UNSET)
 
-        display_name = d.pop("displayName", UNSET)
-
         dry_run = d.pop("dryRun", UNSET)
 
         sso_identity_provider_replace_request = cls(
@@ -112,7 +104,6 @@ class SsoIdentityProviderReplaceRequest:
             old_provider=old_provider,
             scope=scope,
             aplos_tenant_id=aplos_tenant_id,
-            display_name=display_name,
             dry_run=dry_run,
         )
 

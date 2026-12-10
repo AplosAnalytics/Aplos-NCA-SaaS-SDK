@@ -115,7 +115,7 @@
         "azure_tenant_id": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
         "client_id": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
         "client_secret_env": "APLOS_SSO_TEST_CLIENT_SECRET",
-        "display_name": "SDK Integration Test",
+        "provider_name": "",
         "secret_expires_days": 30
     }
 }

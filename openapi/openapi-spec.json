@@ -12028,10 +12028,6 @@
             "type": "string",
             "description": "Azure application (client) id."
           },
-          "displayName": {
-            "type": "string",
-            "description": "Login button text."
-          },
           "loginPlacement": {
             "type": "string",
             "enum": [
@@ -12108,11 +12104,6 @@
               "platform"
             ],
             "default": "platform"
-          },
-          "displayName": {
-            "type": "string",
-            "default": "Microsoft",
-            "description": "Sign-in button label."
           },
           "loginPlacement": {
             "type": "string",
@@ -12252,7 +12243,7 @@
       },
       "SsoIdentityProviderRegisterRequest": {
         "type": "object",
-        "description": "Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends providerName. A tenant administrator gets 403 SSO_NOT_ENTITLED (checked before the body is validated) unless the tenant's active subscription includes SSO (metadata.ssoEnabled); platform administrators are not limited.",
+        "description": "Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and scopes are set by the server. A tenant administrator gets 403 SSO_NOT_ENTITLED (checked before the body is validated) unless the tenant's active subscription includes SSO (metadata.ssoEnabled); platform administrators are not limited. The login button text comes from the provider type ('Microsoft'); a displayName from older clients is ignored (NE-2094).",
         "properties": {
           "azureTenantId": {
             "type": "string",
@@ -12270,15 +12261,11 @@
             "type": "number",
             "description": "Secret expiry in Unix seconds; must be in the future."
           },
-          "displayName": {
-            "type": "string",
-            "maxLength": 64
-          },
           "providerName": {
             "type": "string",
             "pattern": "^AzureAD-[A-Za-z0-9](?:[A-Za-z0-9-]{0,22}[A-Za-z0-9])?$",
             "maxLength": 32,
-            "description": "Optional, platform administrators only (403 otherwise). Permanent: it appears in the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case). Generated from displayName when omitted."
+            "description": "Internal name of the provider; users never see it. Permanent: it appears in the /sso/<provider> link and in SSO usernames (a platform administrator can replace the provider under a new name). Names starting with AzureAD-Aplos are reserved for platform administrators (400 PROVIDER_NAME_RESERVED). 409 PROVIDER_NAME_TAKEN when already used (ignoring case), with the next free name in error.details.suggestedProviderName. Generated from the tenant name when omitted. NE-2094."
           },
           "loginPlacement": {
             "type": "string",
@@ -12327,8 +12314,7 @@
           "azureTenantId",
           "clientId",
           "clientSecret",
-          "secretExpiresUtcTs",
-          "displayName"
+          "secretExpiresUtcTs"
         ]
       },
       "SsoIdentityProviderReplaceRequest": {
@@ -12360,10 +12346,6 @@
           "aplosTenantId": {
             "type": "string",
             "description": "Aplos tenant that owns the new provider. Default: the current owner."
-          },
-          "displayName": {
-            "type": "string",
-            "description": "Sign-in button label. Default: the current label."
           },
           "dryRun": {
             "type": "boolean",
@@ -12413,9 +12395,6 @@
           },
           "tenantLocked": {
             "type": "boolean"
-          },
-          "displayName": {
-            "type": "string"
           },
           "loginPlacement": {
             "type": "string",
@@ -12507,9 +12486,6 @@
           "aplosTenantId": {
             "type": "string"
           },
-          "displayName": {
-            "type": "string"
-          },
           "status": {
             "type": "string"
           },
@@ -12584,10 +12560,6 @@
         "type": "object",
         "description": "Change an identity provider. Any other field is rejected with 400.",
         "properties": {
-          "displayName": {
-            "type": "string",
-            "maxLength": 64
-          },
           "clientId": {
             "type": "string",
             "description": "Not allowed for managedBy=iac."

@@ -21,19 +21,21 @@ T = TypeVar("T", bound="SsoIdentityProviderRegisterRequest")
 @_attrs_define
 class SsoIdentityProviderRegisterRequest:
     """Register an Azure AD identity provider. It is created disabled; enable it with PATCH after testing. Issuer and
-    scopes are set by the server. The provider name is generated from displayName unless a platform administrator sends
-    providerName. A tenant administrator gets 403 SSO_NOT_ENTITLED (checked before the body is validated) unless the
-    tenant's active subscription includes SSO (metadata.ssoEnabled); platform administrators are not limited.
+    scopes are set by the server. A tenant administrator gets 403 SSO_NOT_ENTITLED (checked before the body is
+    validated) unless the tenant's active subscription includes SSO (metadata.ssoEnabled); platform administrators are
+    not limited. The login button text comes from the provider type ('Microsoft'); a displayName from older clients is
+    ignored (NE-2094).
 
         Attributes:
             azure_tenant_id (str): Azure directory (tenant) GUID.
             client_id (str):
             client_secret (str): Azure client secret value. Never returned.
             secret_expires_utc_ts (float): Secret expiry in Unix seconds; must be in the future.
-            display_name (str):
-            provider_name (str | Unset): Optional, platform administrators only (403 otherwise). Permanent: it appears in
-                the /sso/<provider> link and in SSO usernames. 409 PROVIDER_NAME_TAKEN when already used (ignoring case).
-                Generated from displayName when omitted.
+            provider_name (str | Unset): Internal name of the provider; users never see it. Permanent: it appears in the
+                /sso/<provider> link and in SSO usernames (a platform administrator can replace the provider under a new name).
+                Names starting with AzureAD-Aplos are reserved for platform administrators (400 PROVIDER_NAME_RESERVED). 409
+                PROVIDER_NAME_TAKEN when already used (ignoring case), with the next free name in
+                error.details.suggestedProviderName. Generated from the tenant name when omitted. NE-2094.
             login_placement (SsoIdentityProviderRegisterRequestLoginPlacement | Unset): Login page that shows this
                 provider's button: home (/), form (/form), both (/ and /form) or none (email-domain lookup or the
                 /sso/<provider> link). NE-2069. Platform administrators only choose the page (NE-2080): a tenant administrator's
@@ -53,7 +55,6 @@ class SsoIdentityProviderRegisterRequest:
     client_id: str
     client_secret: str
     secret_expires_utc_ts: float
-    display_name: str
     provider_name: str | Unset = UNSET
     login_placement: SsoIdentityProviderRegisterRequestLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
@@ -70,8 +71,6 @@ class SsoIdentityProviderRegisterRequest:
         client_secret = self.client_secret
 
         secret_expires_utc_ts = self.secret_expires_utc_ts
-
-        display_name = self.display_name
 
         provider_name = self.provider_name
 
@@ -101,7 +100,6 @@ class SsoIdentityProviderRegisterRequest:
                 "clientId": client_id,
                 "clientSecret": client_secret,
                 "secretExpiresUtcTs": secret_expires_utc_ts,
-                "displayName": display_name,
             }
         )
         if provider_name is not UNSET:
@@ -129,8 +127,6 @@ class SsoIdentityProviderRegisterRequest:
         client_secret = d.pop("clientSecret")
 
         secret_expires_utc_ts = d.pop("secretExpiresUtcTs")
-
-        display_name = d.pop("displayName")
 
         provider_name = d.pop("providerName", UNSET)
 
@@ -161,7 +157,6 @@ class SsoIdentityProviderRegisterRequest:
             client_id=client_id,
             client_secret=client_secret,
             secret_expires_utc_ts=secret_expires_utc_ts,
-            display_name=display_name,
             provider_name=provider_name,
             login_placement=login_placement,
             email_domains=email_domains,

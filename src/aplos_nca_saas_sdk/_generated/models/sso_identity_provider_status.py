@@ -31,7 +31,6 @@ class SsoIdentityProviderStatus:
         secret_status (SsoIdentityProviderStatusSecretStatus): warning: 60 days or less; critical: 7 days or less;
             unknown: no expiry recorded.
         aplos_tenant_id (str | Unset):
-        display_name (str | Unset):
         status (str | Unset):
         managed_by (SsoIdentityProviderStatusManagedBy | Unset):
         scope (SsoIdentityProviderStatusScope | Unset):
@@ -50,7 +49,6 @@ class SsoIdentityProviderStatus:
     provider_name: str
     secret_status: SsoIdentityProviderStatusSecretStatus
     aplos_tenant_id: str | Unset = UNSET
-    display_name: str | Unset = UNSET
     status: str | Unset = UNSET
     managed_by: SsoIdentityProviderStatusManagedBy | Unset = UNSET
     scope: SsoIdentityProviderStatusScope | Unset = UNSET
@@ -68,8 +66,6 @@ class SsoIdentityProviderStatus:
         secret_status = self.secret_status.value
 
         aplos_tenant_id = self.aplos_tenant_id
-
-        display_name = self.display_name
 
         status = self.status
 
@@ -119,8 +115,6 @@ class SsoIdentityProviderStatus:
         )
         if aplos_tenant_id is not UNSET:
             field_dict["aplosTenantId"] = aplos_tenant_id
-        if display_name is not UNSET:
-            field_dict["displayName"] = display_name
         if status is not UNSET:
             field_dict["status"] = status
         if managed_by is not UNSET:
@@ -150,8 +144,6 @@ class SsoIdentityProviderStatus:
         secret_status = SsoIdentityProviderStatusSecretStatus(d.pop("secretStatus"))
 
         aplos_tenant_id = d.pop("aplosTenantId", UNSET)
-
-        display_name = d.pop("displayName", UNSET)
 
         status = d.pop("status", UNSET)
 
@@ -213,7 +205,6 @@ class SsoIdentityProviderStatus:
             provider_name=provider_name,
             secret_status=secret_status,
             aplos_tenant_id=aplos_tenant_id,
-            display_name=display_name,
             status=status,
             managed_by=managed_by,
             scope=scope,

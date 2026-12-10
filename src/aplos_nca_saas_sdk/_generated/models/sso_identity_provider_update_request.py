@@ -23,7 +23,6 @@ class SsoIdentityProviderUpdateRequest:
     """Change an identity provider. Any other field is rejected with 400.
 
     Attributes:
-        display_name (str | Unset):
         client_id (str | Unset): Not allowed for managedBy=iac.
         secret_expires_utc_ts (float | Unset): Record a corrected secret expiry (Unix seconds, in the future) without
             changing the secret. Allowed for deployment-managed providers too. To replace the secret, use rotate-secret.
@@ -43,7 +42,6 @@ class SsoIdentityProviderUpdateRequest:
             disabled removes it.
     """
 
-    display_name: str | Unset = UNSET
     client_id: str | Unset = UNSET
     secret_expires_utc_ts: float | Unset = UNSET
     login_placement: SsoIdentityProviderUpdateRequestLoginPlacement | Unset = UNSET
@@ -54,8 +52,6 @@ class SsoIdentityProviderUpdateRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        display_name = self.display_name
-
         client_id = self.client_id
 
         secret_expires_utc_ts = self.secret_expires_utc_ts
@@ -81,8 +77,6 @@ class SsoIdentityProviderUpdateRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if display_name is not UNSET:
-            field_dict["displayName"] = display_name
         if client_id is not UNSET:
             field_dict["clientId"] = client_id
         if secret_expires_utc_ts is not UNSET:
@@ -103,8 +97,6 @@ class SsoIdentityProviderUpdateRequest:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        display_name = d.pop("displayName", UNSET)
-
         client_id = d.pop("clientId", UNSET)
 
         secret_expires_utc_ts = d.pop("secretExpiresUtcTs", UNSET)
@@ -132,7 +124,6 @@ class SsoIdentityProviderUpdateRequest:
             status = SsoIdentityProviderUpdateRequestStatus(_status)
 
         sso_identity_provider_update_request = cls(
-            display_name=display_name,
             client_id=client_id,
             secret_expires_utc_ts=secret_expires_utc_ts,
             login_placement=login_placement,

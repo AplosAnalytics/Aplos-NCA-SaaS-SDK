@@ -35,7 +35,6 @@ class SsoIdentityProvider:
             tenant_locked (bool | Unset): When true, only users of aplosTenantId can sign in through this provider.
             azure_tenant_id (str | Unset): Azure directory (tenant) GUID.
             client_id (str | Unset): Azure application (client) id.
-            display_name (str | Unset): Login button text.
             login_placement (SsoIdentityProviderLoginPlacement | Unset): Login page that shows this provider's button: home
                 (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
             email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
@@ -57,7 +56,6 @@ class SsoIdentityProvider:
     tenant_locked: bool | Unset = UNSET
     azure_tenant_id: str | Unset = UNSET
     client_id: str | Unset = UNSET
-    display_name: str | Unset = UNSET
     login_placement: SsoIdentityProviderLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
     secret_set_utc_ts: float | Unset = UNSET
@@ -84,8 +82,6 @@ class SsoIdentityProvider:
         azure_tenant_id = self.azure_tenant_id
 
         client_id = self.client_id
-
-        display_name = self.display_name
 
         login_placement: str | Unset = UNSET
         if not isinstance(self.login_placement, Unset):
@@ -126,8 +122,6 @@ class SsoIdentityProvider:
             field_dict["azureTenantId"] = azure_tenant_id
         if client_id is not UNSET:
             field_dict["clientId"] = client_id
-        if display_name is not UNSET:
-            field_dict["displayName"] = display_name
         if login_placement is not UNSET:
             field_dict["loginPlacement"] = login_placement
         if email_domains is not UNSET:
@@ -169,8 +163,6 @@ class SsoIdentityProvider:
 
         client_id = d.pop("clientId", UNSET)
 
-        display_name = d.pop("displayName", UNSET)
-
         _login_placement = d.pop("loginPlacement", UNSET)
         login_placement: SsoIdentityProviderLoginPlacement | Unset
         if isinstance(_login_placement, Unset):
@@ -205,7 +197,6 @@ class SsoIdentityProvider:
             tenant_locked=tenant_locked,
             azure_tenant_id=azure_tenant_id,
             client_id=client_id,
-            display_name=display_name,
             login_placement=login_placement,
             email_domains=email_domains,
             secret_set_utc_ts=secret_set_utc_ts,

@@ -15,6 +15,7 @@ from aplos_nca_saas_sdk._generated.models.sso_identity_provider_register_request
 from aplos_nca_saas_sdk._generated.models.sso_identity_provider_secret_rotate_request import (
     SsoIdentityProviderSecretRotateRequest,
 )
+from aplos_nca_saas_sdk._generated.types import UNSET
 from aplos_nca_saas_sdk.client import AplosApiError, AplosClient
 from aplos_nca_saas_sdk.integration_testing.integration_test_base import (
     IntegrationTestBase,
@@ -82,7 +83,7 @@ class V3SsoIdentityProviderTest(IntegrationTestBase):
                 logger.info(
                     {
                         "message": "sso: register",
-                        "display_name": sso_config.display_name,
+                        "provider_name": sso_config.provider_name,
                     }
                 )
                 provider = sso.register(
@@ -91,7 +92,7 @@ class V3SsoIdentityProviderTest(IntegrationTestBase):
                         client_id=sso_config.client_id or "",
                         client_secret=sso_config.client_secret or "",
                         secret_expires_utc_ts=expires,
-                        display_name=sso_config.display_name,
+                        provider_name=sso_config.provider_name or UNSET,
                     )
                 )
                 provider_name = provider.provider_name

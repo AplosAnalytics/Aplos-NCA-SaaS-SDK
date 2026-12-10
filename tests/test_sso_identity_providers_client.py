@@ -33,7 +33,6 @@ PROVIDER = {
     "providerName": "AzureAD-contoso",
     "aplosTenantId": "t-1",
     "status": "disabled",
-    "displayName": "Contoso",
     "managedBy": "api",
 }
 
@@ -92,7 +91,7 @@ def _register_body() -> SsoIdentityProviderRegisterRequest:
         client_id="client-abc",
         client_secret=SECRET,
         secret_expires_utc_ts=1893456000,
-        display_name="Contoso",
+        provider_name="AzureAD-contoso",
     )
 
 
@@ -136,7 +135,7 @@ def test_get_uses_provider_name_and_explicit_tenant():
         str(recorder.last.url)
         == f"https://{HOST}/v3/tenants/t-9/sso/identity-providers/AzureAD-contoso"
     )
-    assert provider.display_name == "Contoso"
+    assert provider.provider_name == "AzureAD-contoso"
 
 
 def test_register_posts_body_and_returns_provider():
@@ -149,6 +148,8 @@ def test_register_posts_body_and_returns_provider():
     assert sent["clientId"] == "client-abc"
     assert sent["clientSecret"] == SECRET
     assert sent["azureTenantId"] == "11111111-2222-3333-4444-555555555555"
+    assert sent["providerName"] == "AzureAD-contoso"
+    assert "displayName" not in sent
     assert provider.provider_name == "AzureAD-contoso"
 
 
@@ -168,11 +169,11 @@ def test_enable_and_disable_patch_status(method_name, expected_status):
 
 
 def test_update_sends_only_given_fields():
-    recorder = _Recorder(200, _envelope({**PROVIDER, "displayName": "Contoso SSO"}))
+    recorder = _Recorder(200, _envelope({**PROVIDER, "clientId": "client-2"}))
     _client(recorder).sso_identity_providers.update(
-        "AzureAD-contoso", SsoIdentityProviderUpdateRequest(display_name="Contoso SSO")
+        "AzureAD-contoso", SsoIdentityProviderUpdateRequest(client_id="client-2")
     )
-    assert recorder.last_json() == {"displayName": "Contoso SSO"}
+    assert recorder.last_json() == {"clientId": "client-2"}
 
 
 def test_rotate_secret_returns_provider_on_200():

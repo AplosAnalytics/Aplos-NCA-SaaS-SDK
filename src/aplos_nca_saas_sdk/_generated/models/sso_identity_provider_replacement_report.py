@@ -50,7 +50,6 @@ class SsoIdentityProviderReplacementReport:
         aplos_tenant_id (str | Unset):
         scope (SsoIdentityProviderReplacementReportScope | Unset):
         tenant_locked (bool | Unset):
-        display_name (str | Unset):
         login_placement (SsoIdentityProviderReplacementReportLoginPlacement | Unset):
         email_domains (list[str] | Unset):
         status (SsoIdentityProviderReplacementReportStatus | Unset):
@@ -72,7 +71,6 @@ class SsoIdentityProviderReplacementReport:
     aplos_tenant_id: str | Unset = UNSET
     scope: SsoIdentityProviderReplacementReportScope | Unset = UNSET
     tenant_locked: bool | Unset = UNSET
-    display_name: str | Unset = UNSET
     login_placement: SsoIdentityProviderReplacementReportLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
     status: SsoIdentityProviderReplacementReportStatus | Unset = UNSET
@@ -104,8 +102,6 @@ class SsoIdentityProviderReplacementReport:
             scope = self.scope.value
 
         tenant_locked = self.tenant_locked
-
-        display_name = self.display_name
 
         login_placement: str | Unset = UNSET
         if not isinstance(self.login_placement, Unset):
@@ -150,8 +146,6 @@ class SsoIdentityProviderReplacementReport:
             field_dict["scope"] = scope
         if tenant_locked is not UNSET:
             field_dict["tenantLocked"] = tenant_locked
-        if display_name is not UNSET:
-            field_dict["displayName"] = display_name
         if login_placement is not UNSET:
             field_dict["loginPlacement"] = login_placement
         if email_domains is not UNSET:
@@ -201,8 +195,6 @@ class SsoIdentityProviderReplacementReport:
 
         tenant_locked = d.pop("tenantLocked", UNSET)
 
-        display_name = d.pop("displayName", UNSET)
-
         _login_placement = d.pop("loginPlacement", UNSET)
         login_placement: SsoIdentityProviderReplacementReportLoginPlacement | Unset
         if isinstance(_login_placement, Unset):
@@ -250,7 +242,6 @@ class SsoIdentityProviderReplacementReport:
             aplos_tenant_id=aplos_tenant_id,
             scope=scope,
             tenant_locked=tenant_locked,
-            display_name=display_name,
             login_placement=login_placement,
             email_domains=email_domains,
             status=status,
