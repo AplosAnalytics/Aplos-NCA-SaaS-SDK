@@ -12549,6 +12549,11 @@
             },
             "description": "Email domains that route the login page to this provider (lower-case). Unique per deployment. Only platform administrators can set them. NE-2069."
           },
+          "replacedBy": {
+            "type": "string",
+            "nullable": true,
+            "description": "The provider that took over when this one was replaced under a new name (NE-2063); null otherwise."
+          },
           "secretStatus": {
             "type": "string",
             "enum": [

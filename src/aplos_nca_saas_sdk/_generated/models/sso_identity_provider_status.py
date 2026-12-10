@@ -41,6 +41,8 @@ class SsoIdentityProviderStatus:
             home (/), form (/form), both (/ and /form) or none (email-domain lookup or the /sso/<provider> link). NE-2069.
         email_domains (list[str] | Unset): Email domains that route the login page to this provider (lower-case). Unique
             per deployment. Only platform administrators can set them. NE-2069.
+        replaced_by (None | str | Unset): The provider that took over when this one was replaced under a new name
+            (NE-2063); null otherwise.
         days_until_expiry (int | None | Unset):
         secret_expires_utc_ts (float | None | Unset):
     """
@@ -55,6 +57,7 @@ class SsoIdentityProviderStatus:
     tenant_locked: bool | Unset = UNSET
     login_placement: SsoIdentityProviderStatusLoginPlacement | Unset = UNSET
     email_domains: list[str] | Unset = UNSET
+    replaced_by: None | str | Unset = UNSET
     days_until_expiry: int | None | Unset = UNSET
     secret_expires_utc_ts: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -87,6 +90,12 @@ class SsoIdentityProviderStatus:
         email_domains: list[str] | Unset = UNSET
         if not isinstance(self.email_domains, Unset):
             email_domains = self.email_domains
+
+        replaced_by: None | str | Unset
+        if isinstance(self.replaced_by, Unset):
+            replaced_by = UNSET
+        else:
+            replaced_by = self.replaced_by
 
         days_until_expiry: int | None | Unset
         if isinstance(self.days_until_expiry, Unset):
@@ -124,6 +133,8 @@ class SsoIdentityProviderStatus:
             field_dict["loginPlacement"] = login_placement
         if email_domains is not UNSET:
             field_dict["emailDomains"] = email_domains
+        if replaced_by is not UNSET:
+            field_dict["replacedBy"] = replaced_by
         if days_until_expiry is not UNSET:
             field_dict["daysUntilExpiry"] = days_until_expiry
         if secret_expires_utc_ts is not UNSET:
@@ -169,6 +180,15 @@ class SsoIdentityProviderStatus:
 
         email_domains = cast(list[str], d.pop("emailDomains", UNSET))
 
+        def _parse_replaced_by(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        replaced_by = _parse_replaced_by(d.pop("replacedBy", UNSET))
+
         def _parse_days_until_expiry(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -200,6 +220,7 @@ class SsoIdentityProviderStatus:
             tenant_locked=tenant_locked,
             login_placement=login_placement,
             email_domains=email_domains,
+            replaced_by=replaced_by,
             days_until_expiry=days_until_expiry,
             secret_expires_utc_ts=secret_expires_utc_ts,
         )
